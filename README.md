@@ -69,4 +69,20 @@ The verified total is exact.
 |  |
 | ------- |
 | [0258-add-digits](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0258-add-digits) |
+## Array
+|  |
+| ------- |
+| [1992-find-all-groups-of-farmland](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1992-find-all-groups-of-farmland) |
+## Depth-First Search
+|  |
+| ------- |
+| [1992-find-all-groups-of-farmland](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1992-find-all-groups-of-farmland) |
+## Breadth-First Search
+|  |
+| ------- |
+| [1992-find-all-groups-of-farmland](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1992-find-all-groups-of-farmland) |
+## Matrix
+|  |
+| ------- |
+| [1992-find-all-groups-of-farmland](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1992-find-all-groups-of-farmland) |
 <!---LeetCode Topics End-->
