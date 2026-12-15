@@ -77,6 +77,7 @@ METADATA_BACKOFF_SECONDS = 1
 GRAPHQL_QUERY = """
 query questionData($titleSlug: String!) {
   question(titleSlug: $titleSlug) {
+    questionFrontendId
     questionId
     title
     titleSlug
@@ -223,8 +224,9 @@ def _fetch_metadata(slug: str) -> dict[str, Any]:
     if not isinstance(question, dict) or result.get("errors"):
         raise DashboardError(f"LeetCode returned no question metadata for slug {slug}")
     try:
+        raw_question_id = question.get("questionFrontendId") or question["questionId"]
         metadata = {
-            "question_id": int(question["questionId"]),
+            "question_id": int(raw_question_id),
             "title": question["title"],
             "slug": question["titleSlug"],
             "difficulty": question["difficulty"],

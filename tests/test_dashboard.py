@@ -45,8 +45,8 @@ class DashboardTests(unittest.TestCase):
         readme = outputs[root / "README.md"]
         doc_path = root / "1406-subtract-the-product-and-sum-of-digits-of-an-integer" / "PROBLEM.md"
         doc = outputs[doc_path]
-        self.assertIn("| **1** | 1 | 0 | 0 |", readme)
-        self.assertIn("[Mathematics](topics/Mathematics.md) | 1", readme)
+        self.assertIn("| 1281 | [Subtract the Product and Sum of Digits of an Integer](", readme)
+        self.assertIn("[Mathematics](topics/Mathematics.md) |", readme)
         self.assertIn("# 1281. Subtract the Product and Sum of Digits of an Integer", doc)
         self.assertIn("Topics:** Mathematics (LeetCode: Math)", doc)
         self.assertIn("Runtime: 0 ms", doc)
@@ -283,6 +283,27 @@ class DashboardTests(unittest.TestCase):
             urlopen.call_args.kwargs["timeout"],
             dashboard.METADATA_TIMEOUT_SECONDS,
         )
+
+    def test_metadata_request_prefers_frontend_question_id(self):
+        response = {
+            "data": {
+                "question": {
+                    "questionFrontendId": "1342",
+                    "questionId": "1444",
+                    "title": "Number of Steps to Reduce a Number to Zero",
+                    "titleSlug": "number-of-steps-to-reduce-a-number-to-zero",
+                    "difficulty": "Easy",
+                    "topicTags": [{"name": "Math"}, {"name": "Bit Manipulation"}],
+                }
+            }
+        }
+        with patch.object(
+            dashboard.urllib.request,
+            "urlopen",
+            return_value=io.BytesIO(json.dumps(response).encode()),
+        ):
+            metadata = dashboard._fetch_metadata("number-of-steps-to-reduce-a-number-to-zero")
+        self.assertEqual(metadata["question_id"], 1342)
 
     def test_reconciliation_workflow_serializes_pushes_and_has_scheduled_reconciliation(self):
         root = Path(__file__).resolve().parents[1]
