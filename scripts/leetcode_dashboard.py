@@ -399,6 +399,7 @@ def _render_problem_doc(
         "Dry run": _section_value(previous, "Dry run", "Pending"),
         "Time complexity": _section_value(previous, "Time complexity", "Pending"),
         "Space complexity": _section_value(previous, "Space complexity", "Pending"),
+        "Edge cases": _section_value(previous, "Edge cases", "Pending"),
         "Runtime and memory usage": _section_value(
             previous, "Runtime and memory usage", metrics_default
         ),
@@ -436,6 +437,7 @@ def _render_problem_doc(
         f"## Dry run\n\n{manual['Dry run']}\n\n"
         f"## Time complexity\n\n{manual['Time complexity']}\n\n"
         f"## Space complexity\n\n{manual['Space complexity']}\n\n"
+        f"## Edge cases\n\n{manual['Edge cases']}\n\n"
         f"## Runtime and memory usage\n\n{manual['Runtime and memory usage']}\n\n"
         f"_Source file: [`{source.name}`]({source.name})_\n"
     )

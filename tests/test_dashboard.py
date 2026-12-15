@@ -51,8 +51,13 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("Topics:** Mathematics (LeetCode: Math)", doc)
         self.assertIn("Runtime: 0 ms", doc)
         self.assertIn("Memory: 8 MB", doc)
-        self.assertIn("## Intuition\n\nPending", doc)
-        self.assertIn("## Dry run\n\nPending", doc)
+        self.assertIn("**AI-generated explanation based on the submitted C++ solution.**", doc)
+        self.assertIn("Process each decimal digit once", doc)
+        self.assertIn("## Step-by-step approach\n\n1. Initialize", doc)
+        self.assertIn("| 234 | 4 | 4 | 4 | 23 |", doc)
+        self.assertIn("## Time complexity\n\n`O(d)`", doc)
+        self.assertIn("## Space complexity\n\n`O(1)`", doc)
+        self.assertIn("## Edge cases\n\n- A one-digit input", doc)
         self.assertIn("## C++ solution", doc)
 
     def test_duplicate_solution_folders_count_once(self):
@@ -105,7 +110,8 @@ class DashboardTests(unittest.TestCase):
                 "## Intuition\n\nTrack digit sum and product.\n\n"
                 "## Step-by-step approach\n\nRead one digit at a time.\n\n"
                 "## Dry run\n\nDigits: 1, then 2.\n\n"
-                "## Time complexity\n\nO(d)\n",
+                "## Time complexity\n\nO(d)\n\n"
+                "## Edge cases\n\nZero digit produces a zero product.\n",
                 encoding="utf-8",
             )
             parsed = dashboard.parse_leetsync_readme(readme)
@@ -126,6 +132,10 @@ class DashboardTests(unittest.TestCase):
             )
             self.assertIn("## Dry run\n\nDigits: 1, then 2.", generated)
             self.assertIn("## Time complexity\n\nO(d)", generated)
+            self.assertIn(
+                "## Edge cases\n\nZero digit produces a zero product.",
+                generated,
+            )
             self.assertIn("](sample.cpp)", generated)
 
     def test_new_and_multiple_solutions_are_added_from_metadata(self):
