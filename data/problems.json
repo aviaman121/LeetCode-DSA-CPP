@@ -1,9 +1,47 @@
 {
-  "subtract-the-product-and-sum-of-digits-of-an-integer": {
-    "question_id": 1281,
-    "title": "Subtract the Product and Sum of Digits of an Integer",
-    "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+  "add-two-integers": {
     "difficulty": "Easy",
+    "question_id": 2383,
+    "slug": "add-two-integers",
+    "title": "Add Two Integers",
+    "topics": [
+      "Math"
+    ]
+  },
+  "convert-the-temperature": {
+    "difficulty": "Easy",
+    "question_id": 2556,
+    "slug": "convert-the-temperature",
+    "title": "Convert the Temperature",
+    "topics": [
+      "Math"
+    ]
+  },
+  "number-of-steps-to-reduce-a-number-to-zero": {
+    "difficulty": "Easy",
+    "question_id": 1444,
+    "slug": "number-of-steps-to-reduce-a-number-to-zero",
+    "title": "Number of Steps to Reduce a Number to Zero",
+    "topics": [
+      "Math",
+      "Bit Manipulation"
+    ]
+  },
+  "smallest-even-multiple": {
+    "difficulty": "Easy",
+    "question_id": 2491,
+    "slug": "smallest-even-multiple",
+    "title": "Smallest Even Multiple",
+    "topics": [
+      "Math",
+      "Number Theory"
+    ]
+  },
+  "subtract-the-product-and-sum-of-digits-of-an-integer": {
+    "difficulty": "Easy",
+    "question_id": 1281,
+    "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+    "title": "Subtract the Product and Sum of Digits of an Integer",
     "topics": [
       "Math"
     ]
