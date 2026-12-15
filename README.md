@@ -47,22 +47,10 @@ The verified total is exact.
 | 167 | [Two Sum II - Input Array Is Sorted](167-two-sum-ii-input-array-is-sorted/PROBLEM.md) | Medium | Arrays, Binary Search, Two Pointers | [C++](<167-two-sum-ii-input-array-is-sorted/two-sum-ii-input-array-is-sorted.cpp>) |
 | 142 | [Linked List Cycle II](142-linked-list-cycle-ii/PROBLEM.md) | Medium | Hashing, Linked Lists, Two Pointers | [C++](<142-linked-list-cycle-ii/linked-list-cycle-ii.cpp>) |
 
-**Last successful dashboard update (UTC):** 2026-12-15 19:05 UTC
+**Last successful dashboard update (UTC):** 2026-12-15 19:07 UTC
 
 ## Repository notes
 
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-|  |
-| ------- |
-| [1342-number-of-steps-to-reduce-a-number-to-zero](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1342-number-of-steps-to-reduce-a-number-to-zero) |
-## Bit Manipulation
-|  |
-| ------- |
-| [1342-number-of-steps-to-reduce-a-number-to-zero](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1342-number-of-steps-to-reduce-a-number-to-zero) |
-<!---LeetCode Topics End-->
