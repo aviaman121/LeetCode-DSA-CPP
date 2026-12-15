@@ -26,13 +26,13 @@
     "question_id": 258,
     "recovered_at": "2026-12-15T19:51:18Z",
     "slug": "add-digits",
-    "submitted_at": "2026-12-15T19:36:45Z",
     "title": "Add Digits",
     "topics": [
       "Math",
       "Simulation",
       "Number Theory"
-    ]
+    ],
+    "uploaded_at": "2026-12-15T19:36:45Z"
   },
   "add-two-integers": {
     "difficulty": "Easy",
@@ -68,14 +68,14 @@
     "question_id": 1992,
     "recovered_at": "2026-12-15T19:51:19Z",
     "slug": "find-all-groups-of-farmland",
-    "submitted_at": "2026-12-15T19:39:58Z",
     "title": "Find All Groups of Farmland",
     "topics": [
       "Array",
       "Depth-First Search",
       "Breadth-First Search",
       "Matrix"
-    ]
+    ],
+    "uploaded_at": "2026-12-15T19:39:58Z"
   },
   "find-the-duplicate-number": {
     "difficulty": "Medium",

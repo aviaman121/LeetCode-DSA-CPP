@@ -345,8 +345,9 @@ class DashboardTests(unittest.TestCase):
             self.assertIn("# Code", retried_outputs[folder / "PROBLEM.md"])
             self.assertNotIn("Pending metadata", retried_outputs[root / "README.md"])
             recovered_cache = json.loads((root / "data" / "problems.json").read_text())["sample"]
-            self.assertIn("submitted_at", recovered_cache)
+            self.assertIn("uploaded_at", recovered_cache)
             self.assertIn("recovered_at", recovered_cache)
+            self.assertNotIn("submitted_at", recovered_cache)
 
             # Repeated run with unchanged data produces no changes and preserves timestamp
             dashboard._write_outputs(retried_outputs, check=False)

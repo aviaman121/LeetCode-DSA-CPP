@@ -283,7 +283,7 @@ def _validate_metadata(slug: str, metadata: dict[str, Any]) -> None:
         isinstance(topic, str) and topic.strip() for topic in metadata["topics"]
     ):
         raise DashboardError(f"Invalid topic metadata for {slug}")
-    for timestamp_key in ("submitted_at", "recovered_at"):
+    for timestamp_key in ("submitted_at", "uploaded_at", "recovered_at"):
         if timestamp_key in metadata and (
             not isinstance(metadata[timestamp_key], str)
             or not metadata[timestamp_key].strip()
@@ -764,10 +764,10 @@ def _generate(root: Path, allow_fetch: bool) -> tuple[dict[Path, str], bool]:
             continue
         try:
             fetched = _fetch_metadata_with_retry(slug)
-            submitted_ts = _git_timestamp(root, source)
-            if submitted_ts > 0:
-                fetched["submitted_at"] = datetime.fromtimestamp(
-                    submitted_ts, tz=timezone.utc
+            uploaded_ts = _git_timestamp(root, source)
+            if uploaded_ts > 0:
+                fetched["uploaded_at"] = datetime.fromtimestamp(
+                    uploaded_ts, tz=timezone.utc
                 ).strftime("%Y-%m-%dT%H:%M:%SZ")
             fetched["recovered_at"] = datetime.now(timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ"
