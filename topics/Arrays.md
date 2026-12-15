@@ -13,4 +13,5 @@
 | 287 | [Find the Duplicate Number](../287-find-the-duplicate-number/PROBLEM.md) | Medium | [Docs](../287-find-the-duplicate-number/PROBLEM.md) | [C++](<../287-find-the-duplicate-number/find-the-duplicate-number.cpp>) |
 | 904 | [Fruit Into Baskets](../904-fruit-into-baskets/PROBLEM.md) | Medium | [Docs](../904-fruit-into-baskets/PROBLEM.md) | [C++](<../904-fruit-into-baskets/fruit-into-baskets.cpp>) |
 | 977 | [Squares of a Sorted Array](../977-squares-of-a-sorted-array/PROBLEM.md) | Easy | [Docs](../977-squares-of-a-sorted-array/PROBLEM.md) | [C++](<../977-squares-of-a-sorted-array/squares-of-a-sorted-array.cpp>) |
+| 1992 | [Find All Groups of Farmland](../1992-find-all-groups-of-farmland/PROBLEM.md) | Medium | [Docs](../1992-find-all-groups-of-farmland/PROBLEM.md) | [C++](<../1992-find-all-groups-of-farmland/1992-find-all-groups-of-farmland.cpp>) |
 | 3364 | [Minimum Positive Sum Subarray ](../3364-minimum-positive-sum-subarray/PROBLEM.md) | Easy | [Docs](../3364-minimum-positive-sum-subarray/PROBLEM.md) | [C++](<../3364-minimum-positive-sum-subarray/minimum-positive-sum-subarray.cpp>) |
