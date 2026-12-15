@@ -47,26 +47,10 @@ The verified total is exact.
 | 209 | [Minimum Size Subarray Sum](209-minimum-size-subarray-sum/PROBLEM.md) | Medium | Arrays, Binary Search, Sliding Window | [C++](<209-minimum-size-subarray-sum/minimum-size-subarray-sum.cpp>) |
 | 202 | [Happy Number](202-happy-number/PROBLEM.md) | Easy | Hashing, Mathematics, Two Pointers | [C++](<202-happy-number/happy-number.cpp>) |
 
-**Last successful dashboard update (UTC):** 2026-12-15 19:51 UTC
+**Last successful dashboard update (UTC):** 2026-12-15 19:53 UTC
 
 ## Repository notes
 
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-|  |
-| ------- |
-| [0258-add-digits](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0258-add-digits) |
-## Simulation
-|  |
-| ------- |
-| [0258-add-digits](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0258-add-digits) |
-## Number Theory
-|  |
-| ------- |
-| [0258-add-digits](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0258-add-digits) |
-<!---LeetCode Topics End-->
