@@ -1,4 +1,243 @@
 {
+  "3sum": {
+    "difficulty": "Medium",
+    "question_id": 15,
+    "slug": "3sum",
+    "title": "3Sum",
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ]
+  },
+  "3sum-closest": {
+    "difficulty": "Medium",
+    "question_id": 16,
+    "slug": "3sum-closest",
+    "title": "3Sum Closest",
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ]
+  },
+  "add-two-integers": {
+    "difficulty": "Easy",
+    "question_id": 2235,
+    "slug": "add-two-integers",
+    "title": "Add Two Integers",
+    "topics": [
+      "Math"
+    ]
+  },
+  "add-two-numbers": {
+    "difficulty": "Medium",
+    "question_id": 2,
+    "slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "topics": [
+      "Linked List",
+      "Math",
+      "Recursion"
+    ]
+  },
+  "convert-the-temperature": {
+    "difficulty": "Easy",
+    "question_id": 2469,
+    "slug": "convert-the-temperature",
+    "title": "Convert the Temperature",
+    "topics": [
+      "Math"
+    ]
+  },
+  "find-the-duplicate-number": {
+    "difficulty": "Medium",
+    "question_id": 287,
+    "slug": "find-the-duplicate-number",
+    "title": "Find the Duplicate Number",
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search",
+      "Bit Manipulation",
+      "Pigeonhole Principle",
+      "Floyd's Cycle Finding Algorithm"
+    ]
+  },
+  "fruit-into-baskets": {
+    "difficulty": "Medium",
+    "question_id": 904,
+    "slug": "fruit-into-baskets",
+    "title": "Fruit Into Baskets",
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sliding Window"
+    ]
+  },
+  "happy-number": {
+    "difficulty": "Easy",
+    "question_id": 202,
+    "slug": "happy-number",
+    "title": "Happy Number",
+    "topics": [
+      "Hash Table",
+      "Math",
+      "Two Pointers",
+      "Floyd's Cycle Finding Algorithm"
+    ]
+  },
+  "linked-list-cycle-ii": {
+    "difficulty": "Medium",
+    "question_id": 142,
+    "slug": "linked-list-cycle-ii",
+    "title": "Linked List Cycle II",
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Two Pointers",
+      "Floyd's Cycle Finding Algorithm"
+    ]
+  },
+  "longest-repeating-character-replacement": {
+    "difficulty": "Medium",
+    "question_id": 424,
+    "slug": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ]
+  },
+  "median-of-two-sorted-arrays": {
+    "difficulty": "Hard",
+    "question_id": 4,
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ]
+  },
+  "merge-two-sorted-lists": {
+    "difficulty": "Easy",
+    "question_id": 21,
+    "slug": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ]
+  },
+  "minimum-positive-sum-subarray": {
+    "difficulty": "Easy",
+    "question_id": 3364,
+    "slug": "minimum-positive-sum-subarray",
+    "title": "Minimum Positive Sum Subarray ",
+    "topics": [
+      "Array",
+      "Sliding Window",
+      "Prefix Sum"
+    ]
+  },
+  "minimum-size-subarray-sum": {
+    "difficulty": "Medium",
+    "question_id": 209,
+    "slug": "minimum-size-subarray-sum",
+    "title": "Minimum Size Subarray Sum",
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ]
+  },
+  "minimum-window-substring": {
+    "difficulty": "Hard",
+    "question_id": 76,
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ]
+  },
+  "number-of-steps-to-reduce-a-number-to-zero": {
+    "difficulty": "Easy",
+    "question_id": 1342,
+    "slug": "number-of-steps-to-reduce-a-number-to-zero",
+    "title": "Number of Steps to Reduce a Number to Zero",
+    "topics": [
+      "Math",
+      "Bit Manipulation"
+    ]
+  },
+  "remove-duplicates-from-sorted-list": {
+    "difficulty": "Easy",
+    "question_id": 83,
+    "slug": "remove-duplicates-from-sorted-list",
+    "title": "Remove Duplicates from Sorted List",
+    "topics": [
+      "Linked List"
+    ]
+  },
+  "reverse-integer": {
+    "difficulty": "Medium",
+    "question_id": 7,
+    "slug": "reverse-integer",
+    "title": "Reverse Integer",
+    "topics": [
+      "Math"
+    ]
+  },
+  "roman-to-integer": {
+    "difficulty": "Easy",
+    "question_id": 13,
+    "slug": "roman-to-integer",
+    "title": "Roman to Integer",
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String"
+    ]
+  },
+  "smallest-even-multiple": {
+    "difficulty": "Easy",
+    "question_id": 2413,
+    "slug": "smallest-even-multiple",
+    "title": "Smallest Even Multiple",
+    "topics": [
+      "Math",
+      "Number Theory"
+    ]
+  },
+  "sort-colors": {
+    "difficulty": "Medium",
+    "question_id": 75,
+    "slug": "sort-colors",
+    "title": "Sort Colors",
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting",
+      "Quicksort",
+      "Bubble Sort"
+    ]
+  },
+  "squares-of-a-sorted-array": {
+    "difficulty": "Easy",
+    "question_id": 977,
+    "slug": "squares-of-a-sorted-array",
+    "title": "Squares of a Sorted Array",
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ]
+  },
   "subtract-the-product-and-sum-of-digits-of-an-integer": {
     "difficulty": "Easy",
     "question_id": 1281,
@@ -6,6 +245,17 @@
     "title": "Subtract the Product and Sum of Digits of an Integer",
     "topics": [
       "Math"
+    ]
+  },
+  "two-sum-ii-input-array-is-sorted": {
+    "difficulty": "Medium",
+    "question_id": 167,
+    "slug": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II - Input Array Is Sorted",
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search"
     ]
   }
 }

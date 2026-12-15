@@ -1,6 +1,6 @@
-# 1444. Number of Steps to Reduce a Number to Zero
+# 1342. Number of Steps to Reduce a Number to Zero
 
-- **Problem ID:** 1444
+- **Problem ID:** 1342
 - **Title:** Number of Steps to Reduce a Number to Zero
 - **Difficulty:** Easy
 - **Topics:** Mathematics (LeetCode: Math), Bit Manipulation

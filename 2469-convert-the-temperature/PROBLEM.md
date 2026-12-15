@@ -1,6 +1,6 @@
-# 2556. Convert the Temperature
+# 2469. Convert the Temperature
 
-- **Problem ID:** 2556
+- **Problem ID:** 2469
 - **Title:** Convert the Temperature
 - **Difficulty:** Easy
 - **Topics:** Mathematics (LeetCode: Math)

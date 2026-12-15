@@ -1,6 +1,6 @@
-# 2491. Smallest Even Multiple
+# 2413. Smallest Even Multiple
 
-- **Problem ID:** 2491
+- **Problem ID:** 2413
 - **Title:** Smallest Even Multiple
 - **Difficulty:** Easy
 - **Topics:** Mathematics (LeetCode: Math), Number Theory

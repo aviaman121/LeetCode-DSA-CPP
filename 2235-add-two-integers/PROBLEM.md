@@ -1,6 +1,6 @@
-# 2383. Add Two Integers
+# 2235. Add Two Integers
 
-- **Problem ID:** 2383
+- **Problem ID:** 2235
 - **Title:** Add Two Integers
 - **Difficulty:** Easy
 - **Topics:** Mathematics (LeetCode: Math)
