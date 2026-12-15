@@ -289,7 +289,7 @@ class DashboardTests(unittest.TestCase):
         workflow = (root / ".github" / "workflows" / "update-dashboard.yml").read_text()
         self.assertIn('cron: "17 */6 * * *"', workflow)
         self.assertIn("push:\n    branches:\n      - main", workflow)
-        self.assertIn('paths-ignore:\n      - "**/*.md"\n      - "data/problems.json"', workflow)
+        self.assertNotIn("paths-ignore:", workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("concurrency:", workflow)
         self.assertIn("cancel-in-progress: false", workflow)

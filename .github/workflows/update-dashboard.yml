@@ -6,9 +6,6 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "**/*.md"
-      - "data/problems.json"
   workflow_dispatch:
 
 permissions:
