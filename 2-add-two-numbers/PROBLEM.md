@@ -1,97 +1,21 @@
-# 2. Add Two Numbers
+# Intuition
 
-- **Problem ID:** 2
-- **Title:** Add Two Numbers
-- **Difficulty:** Medium
-- **Topics:** Linked Lists (LeetCode: Linked List), Mathematics (LeetCode: Math), Recursion
-- **Official LeetCode link:** [add-two-numbers](https://leetcode.com/problems/add-two-numbers/)
+Simulate elementary addition digit by digit from the least significant digit (head of each list) while propagating the carry.
 
-## Problem statement
+# Approach
 
-You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.
+1. Create a `dummyHead` node, set `tail = dummyHead`, and initialize `carry = 0`.
+2. Loop while `l1 != nullptr`, `l2 != nullptr`, or `carry != 0`.
+3. Sum the available node values and `carry`, create a new node with `sum % 10`, and update `carry = sum / 10`.
+4. Advance `tail`, `l1`, and `l2`.
+5. Save `dummyHead->next`, delete `dummyHead`, and return the result.
 
+# Complexity
 
+- Time complexity: $O(\max(m, n))$ — Iterates through both lists of lengths $m$ and $n$ once.
+- Space complexity: $O(\max(m, n))$ — Allocates one new node per digit in the resulting sum.
 
-You may assume the two numbers do not contain any leading zero, except the number 0 itself.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: l1 = [2,4,3], l2 = [5,6,4]
-Output: [7,0,8]
-Explanation: 342 + 465 = 807.
-
-
-
-Example 2:
-
-
-
-Input: l1 = [0], l2 = [0]
-Output: [0]
-
-
-
-Example 3:
-
-
-
-Input: l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]
-Output: [8,9,9,9,0,0,0,1]
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	The number of nodes in each linked list is in the range [1, 100].
-	0 <= Node.val <= 9
-	It is guaranteed that the list represents a number that does not have leading zeros.
-
-## Examples
-
-```text
-Input: l1 = [2,4,3], l2 = [5,6,4]
-Output: [7,0,8]
-Explanation: 342 + 465 = 807.
-```
-
-```text
-Input: l1 = [0], l2 = [0]
-Output: [0]
-```
-
-```text
-Input: l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]
-Output: [8,9,9,9,0,0,0,1]
-```
-
-## Constraints
-
-- `The number of nodes in each linked list is in the range [1, 100].`
-- `0 <= Node.val <= 9`
-- `It is guaranteed that the list represents a number that does not have leading zeros.`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 class Solution {
@@ -127,25 +51,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`add-two-numbers.cpp`](add-two-numbers.cpp)_

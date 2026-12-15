@@ -154,7 +154,7 @@ def parse_leetsync_readme(path: Path) -> dict[str, Any]:
     title_match = re.search(r"<h2\b[^>]*>(.*?)</h2>", raw, flags=re.IGNORECASE | re.DOTALL)
     title = _clean_html(title_match.group(1)) if title_match else ""
     difficulty_match = re.search(
-        r"Difficulty[-: ](Easy|Medium|Hard)",
+        r"(?:Difficulty[-: ]|<h3>\s*)(Easy|Medium|Hard)",
         raw,
         flags=re.IGNORECASE,
     )
@@ -308,7 +308,7 @@ def _preserved_sections(path: Path) -> dict[str, str]:
     current: str | None = None
     lines: list[str] = []
     for line in text.splitlines():
-        heading = re.match(r"^## (.+?)\s*$", line)
+        heading = re.match(r"^#{1,2} (.+?)\s*$", line)
         if heading:
             if current:
                 sections[current] = "\n".join(lines).strip()
@@ -360,13 +360,36 @@ def _submission_metrics(root: Path, source: Path) -> tuple[str, str] | None:
     return runtime, memory
 
 
+_SECTION_PLACEHOLDERS = {
+    "",
+    "pending",
+    "_pending_",
+    "<!-- describe your first thoughts on how to solve this problem. -->",
+    "<!-- describe your approach to solving the problem. -->",
+}
+
+
+def _is_placeholder_section(name: str, existing: str) -> bool:
+    normalized = existing.strip().lower()
+    if normalized in _SECTION_PLACEHOLDERS:
+        return True
+    if name == "Complexity":
+        stripped_lines = [
+            re.sub(r"^-\s*(time|space)\s+complexity:\s*", "", line.strip().lower())
+            for line in existing.splitlines()
+            if line.strip()
+        ]
+        return all(item in _SECTION_PLACEHOLDERS for item in stripped_lines)
+    return False
+
+
 def _section_value(
     sections: dict[str, str],
     name: str,
     default: str,
 ) -> str:
     existing = sections.get(name, "").strip()
-    if existing and existing.lower() not in {"pending", "_pending_"}:
+    if existing and not _is_placeholder_section(name, existing):
         return existing
     return default
 
@@ -380,70 +403,27 @@ def _render_problem_doc(
 ) -> str:
     doc_path = folder / "PROBLEM.md"
     previous = _preserved_sections(doc_path)
-    resolved = not _is_pending_metadata(metadata)
-    raw_topics = metadata["topics"] if resolved else []
-    topics = [_topic_display(topic) for topic in raw_topics]
-    topic_text = (
-        ", ".join(
-            f"{display} (LeetCode: {raw})" if display != raw else raw
-            for raw, display in zip(raw_topics, topics)
-        )
-        or "Pending"
-    )
     solution = source.read_text(encoding="utf-8").rstrip()
-    examples = "\n\n".join(f"```text\n{example}\n```" for example in parsed["examples"]) or "Pending"
-    constraints = "\n".join(f"- `{item}`" for item in parsed["constraints"]) or "Pending"
-    metrics = _submission_metrics(root, source)
-    metrics_default = (
-        f"Runtime: {metrics[0]}\nMemory: {metrics[1]}" if metrics else "Pending"
+    intuition = _section_value(
+        previous,
+        "Intuition",
+        "<!-- Describe your first thoughts on how to solve this problem. -->",
     )
-    manual = {
-        "Intuition": _section_value(previous, "Intuition", "Pending"),
-        "Step-by-step approach": _section_value(previous, "Step-by-step approach", "Pending"),
-        "Dry run": _section_value(previous, "Dry run", "Pending"),
-        "Time complexity": _section_value(previous, "Time complexity", "Pending"),
-        "Space complexity": _section_value(previous, "Space complexity", "Pending"),
-        "Edge cases": _section_value(previous, "Edge cases", "Pending"),
-        "Runtime and memory usage": _section_value(
-            previous, "Runtime and memory usage", metrics_default
-        ),
-    }
-    slug = parsed["slug"]
-    original_link = f"https://leetcode.com/problems/{slug}/"
-    if resolved:
-        heading = f"# {metadata['question_id']}. {metadata['title']}"
-        identity = (
-            f"- **Problem ID:** {metadata['question_id']}\n"
-            f"- **Title:** {metadata['title']}"
-        )
-        difficulty = metadata["difficulty"]
-    else:
-        heading = f"# Problem metadata pending — {slug}"
-        identity = (
-            "- **Problem ID:** Pending\n"
-            "- **Title:** Pending"
-            f" _(LeetSync title, unverified: {parsed['readme_title']})_"
-        )
-        difficulty = "Pending"
-
+    approach = _section_value(
+        previous,
+        "Approach",
+        "<!-- Describe your approach to solving the problem. -->",
+    )
+    complexity = _section_value(
+        previous,
+        "Complexity",
+        "- Time complexity:\n- Space complexity:",
+    )
     return (
-        f"{heading}\n\n"
-        f"{identity}\n"
-        f"- **Difficulty:** {difficulty}\n"
-        f"- **Topics:** {topic_text}\n"
-        f"- **Official LeetCode link:** [{slug}]({original_link})\n\n"
-        f"## Problem statement\n\n{parsed['statement']}\n\n"
-        f"## Examples\n\n{examples}\n\n"
-        f"## Constraints\n\n{constraints}\n\n"
-        f"## Intuition\n\n{manual['Intuition']}\n\n"
-        f"## Step-by-step approach\n\n{manual['Step-by-step approach']}\n\n"
-        f"## C++ solution\n\n```cpp\n{solution}\n```\n\n"
-        f"## Dry run\n\n{manual['Dry run']}\n\n"
-        f"## Time complexity\n\n{manual['Time complexity']}\n\n"
-        f"## Space complexity\n\n{manual['Space complexity']}\n\n"
-        f"## Edge cases\n\n{manual['Edge cases']}\n\n"
-        f"## Runtime and memory usage\n\n{manual['Runtime and memory usage']}\n\n"
-        f"_Source file: [`{source.name}`]({source.name})_\n"
+        f"# Intuition\n\n{intuition}\n\n"
+        f"# Approach\n\n{approach}\n\n"
+        f"# Complexity\n\n{complexity}\n\n"
+        f"# Code\n\n```cpp\n{solution}\n```\n"
     )
 
 

@@ -1,117 +1,22 @@
-# 1342. Number of Steps to Reduce a Number to Zero
+# Intuition
 
-- **Problem ID:** 1342
-- **Title:** Number of Steps to Reduce a Number to Zero
-- **Difficulty:** Easy
-- **Topics:** Mathematics (LeetCode: Math), Bit Manipulation
-- **Official LeetCode link:** [number-of-steps-to-reduce-a-number-to-zero](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/)
+Simulate the reduction process directly: if the number is even, halve it; if it is odd, subtract 1 to make it even.
 
-## Problem statement
+# Approach
 
-Given an integer num, return the number of steps to reduce it to zero.
+1. Initialize `count = 0`.
+2. While `num > 0`, divide `num` by `2` if `num % 2 == 0`, otherwise subtract `1`.
+3. Increment `count` after each operation and return `count`.
 
+# Complexity
 
+- Time complexity: $O(\log n)$ — Each odd step is followed by an even step that halves `num`, so `num` shrinks logarithmically.
+- Space complexity: $O(1)$ — Only a single counter variable is used.
 
-In one step, if the current number is even, you have to divide it by 2, otherwise, you have to subtract 1 from it.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: num = 14
-Output: 6
-Explanation: 
-Step 1) 14 is even; divide by 2 and obtain 7. 
-Step 2) 7 is odd; subtract 1 and obtain 6.
-Step 3) 6 is even; divide by 2 and obtain 3. 
-Step 4) 3 is odd; subtract 1 and obtain 2. 
-Step 5) 2 is even; divide by 2 and obtain 1. 
-Step 6) 1 is odd; subtract 1 and obtain 0.
-
-
-
-Example 2:
-
-
-
-Input: num = 8
-Output: 4
-Explanation: 
-Step 1) 8 is even; divide by 2 and obtain 4. 
-Step 2) 4 is even; divide by 2 and obtain 2. 
-Step 3) 2 is even; divide by 2 and obtain 1. 
-Step 4) 1 is odd; subtract 1 and obtain 0.
-
-
-
-Example 3:
-
-
-
-Input: num = 123
-Output: 12
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	0 <= num <= 106
-
-## Examples
-
-```text
-Input: num = 14
-Output: 6
-Explanation:
-Step 1) 14 is even; divide by 2 and obtain 7.
-Step 2) 7 is odd; subtract 1 and obtain 6.
-Step 3) 6 is even; divide by 2 and obtain 3.
-Step 4) 3 is odd; subtract 1 and obtain 2.
-Step 5) 2 is even; divide by 2 and obtain 1.
-Step 6) 1 is odd; subtract 1 and obtain 0.
-```
-
-```text
-Input: num = 8
-Output: 4
-Explanation:
-Step 1) 8 is even; divide by 2 and obtain 4.
-Step 2) 4 is even; divide by 2 and obtain 2.
-Step 3) 2 is even; divide by 2 and obtain 1.
-Step 4) 1 is odd; subtract 1 and obtain 0.
-```
-
-```text
-Input: num = 123
-Output: 12
-```
-
-## Constraints
-
-- `0 <= num <= 106`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
+
 class Solution {
 public:
     int numberOfSteps(int num) {
@@ -132,25 +37,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`number-of-steps-to-reduce-a-number-to-zero.cpp`](number-of-steps-to-reduce-a-number-to-zero.cpp)_

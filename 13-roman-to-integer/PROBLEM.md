@@ -1,141 +1,20 @@
-# 13. Roman to Integer
+# Intuition
 
-- **Problem ID:** 13
-- **Title:** Roman to Integer
-- **Difficulty:** Easy
-- **Topics:** Hashing (LeetCode: Hash Table), Mathematics (LeetCode: Math), Strings (LeetCode: String)
-- **Official LeetCode link:** [roman-to-integer](https://leetcode.com/problems/roman-to-integer/)
+Roman numerals normally add from left to right, except when a smaller value precedes a larger value, in which case it is subtracted.
 
-## Problem statement
+# Approach
 
-Roman numerals are represented by seven different symbols: I, V, X, L, C, D and M.
+1. Store the integer value of each Roman symbol in an `unordered_map<char, int>`.
+2. Iterate through the string `s` from left to right.
+3. If `i + 1 < s.length()` and `mp[s[i]] < mp[s[i + 1]]`, subtract `mp[s[i]]` from `ans`; otherwise, add `mp[s[i]]`.
+4. Return `ans`.
 
+# Complexity
 
+- Time complexity: $O(n)$ — We iterate through the string of length $n$ once, with $O(1)$ map lookups.
+- Space complexity: $O(1)$ — The map holds a fixed set of 7 Roman numeral symbols.
 
-Symbol       Value
-I             1
-V             5
-X             10
-L             50
-C             100
-D             500
-M             1000
-
-
-For example, 2 is written as II in Roman numeral, just two ones added together. 12 is written as XII, which is simply X + II. The number 27 is written as XXVII, which is XX + V + II.
-
-
-
-Roman numerals are usually written largest to smallest from left to right. However, the numeral for four is not IIII. Instead, the number four is written as IV. Because the one is before the five we subtract it making four. The same principle applies to the number nine, which is written as IX. There are six instances where subtraction is used:
-
-
-
-
-	I can be placed before V (5) and X (10) to make 4 and 9. 
-	X can be placed before L (50) and C (100) to make 40 and 90. 
-	C can be placed before D (500) and M (1000) to make 400 and 900.
-
-
-
-
-Given a roman numeral, convert it to an integer.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: s = "III"
-Output: 3
-Explanation: III = 3.
-
-
-
-Example 2:
-
-
-
-Input: s = "LVIII"
-Output: 58
-Explanation: L = 50, V= 5, III = 3.
-
-
-
-Example 3:
-
-
-
-Input: s = "MCMXCIV"
-Output: 1994
-Explanation: M = 1000, CM = 900, XC = 90 and IV = 4.
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	1 <= s.length <= 15
-	s contains only the characters ('I', 'V', 'X', 'L', 'C', 'D', 'M').
-	It is guaranteed that s is a valid roman numeral in the range [1, 3999].
-
-## Examples
-
-```text
-Symbol       Value
-I             1
-V             5
-X             10
-L             50
-C             100
-D             500
-M             1000
-```
-
-```text
-Input: s = "III"
-Output: 3
-Explanation: III = 3.
-```
-
-```text
-Input: s = "LVIII"
-Output: 58
-Explanation: L = 50, V= 5, III = 3.
-```
-
-```text
-Input: s = "MCMXCIV"
-Output: 1994
-Explanation: M = 1000, CM = 900, XC = 90 and IV = 4.
-```
-
-## Constraints
-
-- `I can be placed before V (5) and X (10) to make 4 and 9.`
-- `X can be placed before L (50) and C (100) to make 40 and 90.`
-- `C can be placed before D (500) and M (1000) to make 400 and 900.`
-- `1 <= s.length <= 15`
-- `s contains only the characters ('I', 'V', 'X', 'L', 'C', 'D', 'M').`
-- `It is guaranteed that s is a valid roman numeral in the range [1, 3999].`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 class Solution {
@@ -168,25 +47,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`roman-to-integer.cpp`](roman-to-integer.cpp)_

@@ -1,100 +1,20 @@
-# 209. Minimum Size Subarray Sum
+# Intuition
 
-- **Problem ID:** 209
-- **Title:** Minimum Size Subarray Sum
-- **Difficulty:** Medium
-- **Topics:** Arrays (LeetCode: Array), Binary Search, Sliding Window, Prefix Sum
-- **Official LeetCode link:** [minimum-size-subarray-sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
+Since all elements are positive, expanding a sliding window increases the sum and shrinking it from the left finds the shortest valid subarray.
 
-## Problem statement
+# Approach
 
-Given an array of positive integers nums and a positive integer target, return the minimal length of a subarray whose sum is greater than or equal to target. If there is no such subarray, return 0 instead.
+1. Initialize `left = 0`, `sum = 0`, and `minLength = INT_MAX`.
+2. Expand the window by iterating `right` over `nums` and adding `nums[right]` to `sum`.
+3. While `sum >= target`, update `minLength = min(minLength, right - left + 1)`, subtract `nums[left]`, and increment `left`.
+4. Return `0` if `minLength == INT_MAX`, otherwise return `minLength`.
 
+# Complexity
 
+- Time complexity: $O(n)$ — Each element is added to and removed from the window at most once.
+- Space complexity: $O(1)$ — Only scalar variables are used.
 
- 
-
-
-Example 1:
-
-
-
-Input: target = 7, nums = [2,3,1,2,4,3]
-Output: 2
-Explanation: The subarray [4,3] has the minimal length under the problem constraint.
-
-
-
-Example 2:
-
-
-
-Input: target = 4, nums = [1,4,4]
-Output: 1
-
-
-
-Example 3:
-
-
-
-Input: target = 11, nums = [1,1,1,1,1,1,1,1]
-Output: 0
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	1 <= target <= 109
-	1 <= nums.length <= 105
-	1 <= nums[i] <= 104
-
-
-
-
- 
-
-Follow up: If you have figured out the O(n) solution, try coding another solution of which the time complexity is O(n log(n)).
-
-## Examples
-
-```text
-Input: target = 7, nums = [2,3,1,2,4,3]
-Output: 2
-Explanation: The subarray [4,3] has the minimal length under the problem constraint.
-```
-
-```text
-Input: target = 4, nums = [1,4,4]
-Output: 1
-```
-
-```text
-Input: target = 11, nums = [1,1,1,1,1,1,1,1]
-Output: 0
-```
-
-## Constraints
-
-- `1 <= target <= 109`
-- `1 <= nums.length <= 105`
-- `1 <= nums[i] <= 104`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -121,25 +41,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`minimum-size-subarray-sum.cpp`](minimum-size-subarray-sum.cpp)_

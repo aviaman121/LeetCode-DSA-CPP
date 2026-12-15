@@ -1,117 +1,20 @@
-# 167. Two Sum II - Input Array Is Sorted
+# Intuition
 
-- **Problem ID:** 167
-- **Title:** Two Sum II - Input Array Is Sorted
-- **Difficulty:** Medium
-- **Topics:** Arrays (LeetCode: Array), Two Pointers, Binary Search
-- **Official LeetCode link:** [two-sum-ii-input-array-is-sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
+Because the array is sorted, two pointers at opposite ends can narrow down the target sum: increase the sum by moving `left` right, or decrease it by moving `right` left.
 
-## Problem statement
+# Approach
 
-You are given a 1-indexed array of integers numbers that is already sorted in non-decreasing order.
+1. Initialize `left = 0` and `right = numbers.size() - 1`.
+2. While `left < right`, compute `sum = numbers[left] + numbers[right]`.
+3. If `sum == target`, return `{left + 1, right + 1}` (1-indexed).
+4. If `sum < target`, increment `left`; otherwise, decrement `right`.
 
+# Complexity
 
+- Time complexity: $O(n)$ — Each pointer moves at most $n$ times across the array.
+- Space complexity: $O(1)$ — Only two pointer variables are used.
 
-Find two numbers such that they add up to a specific target number. Let these two numbers be numbers[index1] and numbers[index2] where 1 <= index1 < index2 <= numbers.length.
-
-
-
-Return the indices of the two numbers index1 and index2 as an integer array [index1, index2] of length 2.
-
-
-
-The tests are generated such that there is exactly one solution. You may not use the same element twice.
-
-
-
-Your solution must use only constant extra space.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: numbers = [2,7,11,15], target = 9
-Output: [1,2]
-Explanation: The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2. We return [1, 2].
-
-
-
-Example 2:
-
-
-
-Input: numbers = [2,3,4], target = 6
-Output: [1,3]
-Explanation: The sum of 2 and 4 is 6. Therefore index1 = 1, index2 = 3. We return [1, 3].
-
-
-
-Example 3:
-
-
-
-Input: numbers = [-1,0], target = -1
-Output: [1,2]
-Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We return [1, 2].
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	2 <= numbers.length <= 3 * 104
-	-1000 <= numbers[i] <= 1000
-	numbers is sorted in non-decreasing order.
-	-1000 <= target <= 1000
-	The tests are generated such that there is exactly one solution.
-
-## Examples
-
-```text
-Input: numbers = [2,7,11,15], target = 9
-Output: [1,2]
-Explanation: The sum of 2 and 7 is 9. Therefore, index1 = 1, index2 = 2. We return [1, 2].
-```
-
-```text
-Input: numbers = [2,3,4], target = 6
-Output: [1,3]
-Explanation: The sum of 2 and 4 is 6. Therefore index1 = 1, index2 = 3. We return [1, 3].
-```
-
-```text
-Input: numbers = [-1,0], target = -1
-Output: [1,2]
-Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We return [1, 2].
-```
-
-## Constraints
-
-- `2 <= numbers.length <= 3 * 104`
-- `-1000 <= numbers[i] <= 1000`
-- `numbers is sorted in non-decreasing order.`
-- `-1000 <= target <= 1000`
-- `The tests are generated such that there is exactly one solution.`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 class Solution {
@@ -138,25 +41,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`two-sum-ii-input-array-is-sorted.cpp`](two-sum-ii-input-array-is-sorted.cpp)_

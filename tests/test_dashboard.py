@@ -43,22 +43,22 @@ class DashboardTests(unittest.TestCase):
 
         outputs = dashboard.build_outputs(root, metadata)
         readme = outputs[root / "README.md"]
+        math_index = outputs[root / "topics" / "Mathematics.md"]
         doc_path = root / "1406-subtract-the-product-and-sum-of-digits-of-an-integer" / "PROBLEM.md"
         doc = outputs[doc_path]
-        self.assertIn("| 1281 | [Subtract the Product and Sum of Digits of an Integer](", readme)
-        self.assertIn("[Mathematics](topics/Mathematics.md) |", readme)
-        self.assertIn("# 1281. Subtract the Product and Sum of Digits of an Integer", doc)
-        self.assertIn("Topics:** Mathematics (LeetCode: Math)", doc)
-        self.assertIn("Runtime: 0 ms", doc)
-        self.assertIn("Memory: 8 MB", doc)
-        self.assertIn("**AI-generated explanation based on the submitted C++ solution.**", doc)
-        self.assertIn("Process each decimal digit once", doc)
-        self.assertIn("## Step-by-step approach\n\n1. Initialize", doc)
-        self.assertIn("| 234 | 4 | 4 | 4 | 23 |", doc)
-        self.assertIn("## Time complexity\n\n`O(d)`", doc)
-        self.assertIn("## Space complexity\n\n`O(1)`", doc)
-        self.assertIn("## Edge cases\n\n- A one-digit input", doc)
-        self.assertIn("## C++ solution", doc)
+        self.assertIn("| **24** | 11 | 11 | 2 | 0 |", readme)
+        self.assertIn("| 1281 | [Subtract the Product and Sum of Digits of an Integer](", math_index)
+        self.assertIn("# Intuition", doc)
+        self.assertIn("# Approach", doc)
+        self.assertIn("# Complexity", doc)
+        self.assertIn("- Time complexity:", doc)
+        self.assertIn("- Space complexity:", doc)
+        self.assertIn("# Code", doc)
+        self.assertIn("int subtractProductAndSum(int n)", doc)
+        self.assertNotIn("Pending", doc)
+        self.assertNotIn("Dry run", doc)
+        self.assertNotIn("Edge cases", doc)
+        self.assertNotIn("Runtime and memory usage", doc)
 
     def test_duplicate_solution_folders_count_once(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -107,11 +107,10 @@ class DashboardTests(unittest.TestCase):
             )
             path = folder / "PROBLEM.md"
             path.write_text(
-                "## Intuition\n\nTrack digit sum and product.\n\n"
-                "## Step-by-step approach\n\nRead one digit at a time.\n\n"
-                "## Dry run\n\nDigits: 1, then 2.\n\n"
-                "## Time complexity\n\nO(d)\n\n"
-                "## Edge cases\n\nZero digit produces a zero product.\n",
+                "# Intuition\n\nTrack digit sum and product.\n\n"
+                "# Approach\n\nRead one digit at a time.\n\n"
+                "# Complexity\n\n- Time complexity: `O(d)`\n- Space complexity: `O(1)`\n\n"
+                "# Code\n\n```cpp\nclass Solution {};\n```\n",
                 encoding="utf-8",
             )
             parsed = dashboard.parse_leetsync_readme(readme)
@@ -125,18 +124,13 @@ class DashboardTests(unittest.TestCase):
             generated = dashboard._render_problem_doc(
                 root, folder, source, parsed, metadata
             )
-            self.assertIn("## Intuition\n\nTrack digit sum and product.", generated)
+            self.assertIn("# Intuition\n\nTrack digit sum and product.", generated)
+            self.assertIn("# Approach\n\nRead one digit at a time.", generated)
             self.assertIn(
-                "## Step-by-step approach\n\nRead one digit at a time.",
+                "# Complexity\n\n- Time complexity: `O(d)`\n- Space complexity: `O(1)`",
                 generated,
             )
-            self.assertIn("## Dry run\n\nDigits: 1, then 2.", generated)
-            self.assertIn("## Time complexity\n\nO(d)", generated)
-            self.assertIn(
-                "## Edge cases\n\nZero digit produces a zero product.",
-                generated,
-            )
-            self.assertIn("](sample.cpp)", generated)
+            self.assertIn("# Code\n\n```cpp\nclass Solution {};\n```", generated)
 
     def test_new_and_multiple_solutions_are_added_from_metadata(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -169,8 +163,8 @@ class DashboardTests(unittest.TestCase):
                 outputs, changed = dashboard._generate(root, allow_fetch=True)
             self.assertTrue(changed)
             self.assertIn("| **2** | 1 | 1 | 0 | 0 |", outputs[root / "README.md"])
-            self.assertIn("# 41. First Problem", outputs[root / "bad-prefix-first" / "PROBLEM.md"])
-            self.assertIn("# 42. Second Problem", outputs[root / "also-wrong-prefix" / "PROBLEM.md"])
+            self.assertIn("# Intuition", outputs[root / "bad-prefix-first" / "PROBLEM.md"])
+            self.assertIn("# Code", outputs[root / "also-wrong-prefix" / "PROBLEM.md"])
             self.assertEqual(
                 set(json.loads((root / "data" / "problems.json").read_text())),
                 {first, second},
@@ -212,10 +206,9 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(fetch.call_count, dashboard.METADATA_MAX_ATTEMPTS)
             self.assertEqual(sleep.call_args_list, [call(1), call(2)])
             pending_doc = outputs[folder / "PROBLEM.md"]
-            self.assertIn("Problem ID:** Pending", pending_doc)
-            self.assertIn("Difficulty:** Pending", pending_doc)
-            self.assertIn("Topics:** Pending", pending_doc)
-            self.assertIn("## Dry run\n\nPending", pending_doc)
+            self.assertIn("# Intuition", pending_doc)
+            self.assertIn("# Complexity", pending_doc)
+            self.assertNotIn("Pending", pending_doc)
             self.assertIn("exact total is unavailable", outputs[root / "README.md"])
             cached = json.loads((root / "data" / "problems.json").read_text())
             self.assertEqual(cached["sample"], {"slug": "sample", "status": "pending"})
@@ -231,7 +224,7 @@ class DashboardTests(unittest.TestCase):
             with patch.object(dashboard, "_fetch_metadata_with_retry", return_value=verified):
                 retried_outputs, changed = dashboard._generate(root, allow_fetch=True)
             self.assertTrue(changed)
-            self.assertIn("# 81. Sample", retried_outputs[folder / "PROBLEM.md"])
+            self.assertIn("# Code", retried_outputs[folder / "PROBLEM.md"])
             self.assertNotIn("Pending metadata", retried_outputs[root / "README.md"])
 
     def test_failed_dashboard_replacement_preserves_previous_readme(self):

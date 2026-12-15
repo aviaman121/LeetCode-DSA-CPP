@@ -1,91 +1,21 @@
-# 4. Median of Two Sorted Arrays
+# Intuition
 
-- **Problem ID:** 4
-- **Title:** Median of Two Sorted Arrays
-- **Difficulty:** Hard
-- **Topics:** Arrays (LeetCode: Array), Binary Search, Divide and Conquer
-- **Official LeetCode link:** [median-of-two-sorted-arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
+Binary search the partition index on the smaller array so that the combined left half and right half are balanced and every element on the left is less than or equal to every element on the right.
 
-## Problem statement
+# Approach
 
-Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.
+1. Ensure `nums1` is the smaller array by swapping if `nums1.size() > nums2.size()`.
+2. Binary search `cut1` in `[0, m]` and set `cut2 = (m + n + 1) / 2 - cut1`.
+3. Compute boundary values `l1, l2, r1, r2` using `INT_MIN` / `INT_MAX` for out-of-bounds cuts.
+4. If `l1 <= r2 && l2 <= r1`, return `(max(l1, l2) + min(r1, r2)) / 2.0` when `m + n` is even, or `max(l1, l2)` when odd.
+5. Otherwise adjust `right = cut1 - 1` if `l1 > r2`, or `left = cut1 + 1`.
 
+# Complexity
 
+- Time complexity: $O(\log(\min(m, n)))$ — Binary search runs only on the smaller array.
+- Space complexity: $O(1)$ — Only index and boundary variables are used.
 
-The overall run time complexity should be O(log (m+n)).
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: nums1 = [1,3], nums2 = [2]
-Output: 2.00000
-Explanation: merged array = [1,2,3] and median is 2.
-
-
-
-Example 2:
-
-
-
-Input: nums1 = [1,2], nums2 = [3,4]
-Output: 2.50000
-Explanation: merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	nums1.length == m
-	nums2.length == n
-	0 <= m <= 1000
-	0 <= n <= 1000
-	1 <= m + n <= 2000
-	-106 <= nums1[i], nums2[i] <= 106
-
-## Examples
-
-```text
-Input: nums1 = [1,3], nums2 = [2]
-Output: 2.00000
-Explanation: merged array = [1,2,3] and median is 2.
-```
-
-```text
-Input: nums1 = [1,2], nums2 = [3,4]
-Output: 2.50000
-Explanation: merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.
-```
-
-## Constraints
-
-- `nums1.length == m`
-- `nums2.length == n`
-- `0 <= m <= 1000`
-- `0 <= n <= 1000`
-- `1 <= m + n <= 2000`
-- `-106 <= nums1[i], nums2[i] <= 106`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -138,25 +68,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`median-of-two-sorted-arrays.cpp`](median-of-two-sorted-arrays.cpp)_

@@ -1,91 +1,20 @@
-# 7. Reverse Integer
+# Intuition
 
-- **Problem ID:** 7
-- **Title:** Reverse Integer
-- **Difficulty:** Medium
-- **Topics:** Mathematics (LeetCode: Math)
-- **Official LeetCode link:** [reverse-integer](https://leetcode.com/problems/reverse-integer/)
+Pop digits from `x` one by one and push them onto `rev`, checking for 32-bit signed integer overflow before multiplying by 10.
 
-## Problem statement
+# Approach
 
-Given a signed 32-bit integer x, return x with its digits reversed. If reversing x causes the value to go outside the signed 32-bit integer range [-231, 231 - 1], then return 0.
+1. Initialize `rev = 0`.
+2. While `x != 0`, extract `digit = x % 10` and divide `x /= 10`.
+3. Before updating `rev`, return `0` if `rev > INT_MAX / 10` (or `rev == INT_MAX / 10 && digit > 7`) or `rev < INT_MIN / 10` (or `rev == INT_MIN / 10 && digit < -8`).
+4. Update `rev = rev * 10 + digit` and return `rev` when done.
 
+# Complexity
 
+- Time complexity: $O(\log_{10} |x|)$ — Processes each decimal digit of `x` once (at most 10 digits).
+- Space complexity: $O(1)$ — Only scalar integer variables are used.
 
-Assume the environment does not allow you to store 64-bit integers (signed or unsigned).
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: x = 123
-Output: 321
-
-
-
-Example 2:
-
-
-
-Input: x = -123
-Output: -321
-
-
-
-Example 3:
-
-
-
-Input: x = 120
-Output: 21
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	-231 <= x <= 231 - 1
-
-## Examples
-
-```text
-Input: x = 123
-Output: 321
-```
-
-```text
-Input: x = -123
-Output: -321
-```
-
-```text
-Input: x = 120
-Output: 21
-```
-
-## Constraints
-
-- `-231 <= x <= 231 - 1`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 class Solution {
@@ -117,25 +46,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`reverse-integer.cpp`](reverse-integer.cpp)_

@@ -1,99 +1,20 @@
-# 21. Merge Two Sorted Lists
+# Intuition
 
-- **Problem ID:** 21
-- **Title:** Merge Two Sorted Lists
-- **Difficulty:** Easy
-- **Topics:** Linked Lists (LeetCode: Linked List), Recursion
-- **Official LeetCode link:** [merge-two-sorted-lists](https://leetcode.com/problems/merge-two-sorted-lists/)
+Use a dummy head node and compare the current nodes of both sorted lists, attaching the smaller node to the merged tail.
 
-## Problem statement
+# Approach
 
-You are given the heads of two sorted linked lists list1 and list2.
+1. Create a stack-allocated `dummy(0)` node and set `tail = &dummy`.
+2. While both `list1` and `list2` are non-null, attach the smaller node to `tail->next`, advance that list pointer, and advance `tail`.
+3. Attach any remaining nodes from whichever list is non-null.
+4. Return `dummy.next`.
 
+# Complexity
 
+- Time complexity: $O(m + n)$ — Each node in `list1` (length $m$) and `list2` (length $n$) is visited once.
+- Space complexity: $O(1)$ — Nodes are relinked in place using a single stack-allocated dummy node.
 
-Merge the two lists into one sorted list. The merged list must contain all the original nodes, with their links rearranged so that the values are in non-decreasing order.
-
-
-
-Return the head of the merged linked list.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: list1 = [1,2,4], list2 = [1,3,4]
-Output: [1,1,2,3,4,4]
-
-
-
-Example 2:
-
-
-
-Input: list1 = [], list2 = []
-Output: []
-
-
-
-Example 3:
-
-
-
-Input: list1 = [], list2 = [0]
-Output: [0]
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	The number of nodes in both lists is in the range [0, 50].
-	-100 <= Node.val <= 100
-	Both list1 and list2 are sorted in non-decreasing order.
-
-## Examples
-
-```text
-Input: list1 = [1,2,4], list2 = [1,3,4]
-Output: [1,1,2,3,4,4]
-```
-
-```text
-Input: list1 = [], list2 = []
-Output: []
-```
-
-```text
-Input: list1 = [], list2 = [0]
-Output: [0]
-```
-
-## Constraints
-
-- `The number of nodes in both lists is in the range [0, 50].`
-- `-100 <= Node.val <= 100`
-- `Both list1 and list2 are sorted in non-decreasing order.`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -130,25 +51,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`merge-two-sorted-lists.cpp`](merge-two-sorted-lists.cpp)_

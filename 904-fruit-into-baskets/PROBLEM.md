@@ -1,118 +1,20 @@
-# 904. Fruit Into Baskets
+# Intuition
 
-- **Problem ID:** 904
-- **Title:** Fruit Into Baskets
-- **Difficulty:** Medium
-- **Topics:** Arrays (LeetCode: Array), Hashing (LeetCode: Hash Table), Sliding Window
-- **Official LeetCode link:** [fruit-into-baskets](https://leetcode.com/problems/fruit-into-baskets/)
+This is equivalent to finding the longest contiguous subarray containing at most 2 distinct fruit types using a sliding window.
 
-## Problem statement
+# Approach
 
-You are visiting a farm that has a single row of fruit trees arranged from left to right. The trees are represented by an integer array fruits where fruits[i] is the type of fruit the ith tree produces.
+1. Maintain an `unordered_map<int, int>` for fruit counts in the current window, with `left = 0` and `maxLength = 0`.
+2. Expand `right` over `fruits` and increment `mp[fruits[right]]`.
+3. While `mp.size() > 2`, decrement `mp[fruits[left]]`, erase it from `mp` if the count reaches `0`, and increment `left`.
+4. Update `maxLength = max(maxLength, right - left + 1)` and return `maxLength`.
 
+# Complexity
 
+- Time complexity: $O(n)$ — Each element is added to and removed from the window at most once.
+- Space complexity: $O(1)$ — The map holds at most 3 distinct fruit types at any time.
 
-You want to collect as much fruit as possible. However, the owner has some strict rules that you must follow:
-
-
-
-
-	You only have two baskets, and each basket can only hold a single type of fruit. There is no limit on the amount of fruit each basket can hold.
-	Starting from any tree of your choice, you must pick exactly one fruit from every tree (including the start tree) while moving to the right. The picked fruits must fit in one of your baskets.
-	Once you reach a tree with fruit that cannot fit in your baskets, you must stop.
-
-
-
-
-Given the integer array fruits, return the maximum number of fruits you can pick.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: fruits = [1,2,1]
-Output: 3
-Explanation: We can pick from all 3 trees.
-
-
-
-Example 2:
-
-
-
-Input: fruits = [0,1,2,2]
-Output: 3
-Explanation: We can pick from trees [1,2,2].
-If we had started at the first tree, we would only pick from trees [0,1].
-
-
-
-Example 3:
-
-
-
-Input: fruits = [1,2,3,2,2]
-Output: 4
-Explanation: We can pick from trees [2,3,2,2].
-If we had started at the first tree, we would only pick from trees [1,2].
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	1 <= fruits.length <= 105
-	0 <= fruits[i] < fruits.length
-
-## Examples
-
-```text
-Input: fruits = [1,2,1]
-Output: 3
-Explanation: We can pick from all 3 trees.
-```
-
-```text
-Input: fruits = [0,1,2,2]
-Output: 3
-Explanation: We can pick from trees [1,2,2].
-If we had started at the first tree, we would only pick from trees [0,1].
-```
-
-```text
-Input: fruits = [1,2,3,2,2]
-Output: 4
-Explanation: We can pick from trees [2,3,2,2].
-If we had started at the first tree, we would only pick from trees [1,2].
-```
-
-## Constraints
-
-- `You only have two baskets, and each basket can only hold a single type of fruit. There is no limit on the amount of fruit each basket can hold.`
-- `Starting from any tree of your choice, you must pick exactly one fruit from every tree (including the start tree) while moving to the right. The picked fruits must fit in one of your baskets.`
-- `Once you reach a tree with fruit that cannot fit in your baskets, you must stop.`
-- `1 <= fruits.length <= 105`
-- `0 <= fruits[i] < fruits.length`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -147,25 +49,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`fruit-into-baskets.cpp`](fruit-into-baskets.cpp)_

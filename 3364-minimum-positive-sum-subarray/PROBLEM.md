@@ -1,148 +1,21 @@
-# 3364. Minimum Positive Sum Subarray 
+# Intuition
 
-- **Problem ID:** 3364
-- **Title:** Minimum Positive Sum Subarray 
-- **Difficulty:** Easy
-- **Topics:** Arrays (LeetCode: Array), Sliding Window, Prefix Sum
-- **Official LeetCode link:** [minimum-positive-sum-subarray](https://leetcode.com/problems/minimum-positive-sum-subarray/)
+Check all subarrays whose length lies in `[l, r]` by expanding from each starting index and tracking the smallest positive sum.
 
-## Problem statement
+# Approach
 
-You are given an integer array nums and two integers l and r. Your task is to find the minimum sum of a subarray whose size is between l and r (inclusive) and whose sum is greater than 0.
+1. Initialize `ans = INT_MAX`.
+2. For each `start` index from `0` to `n - 1`, maintain a running `sum = 0`.
+3. Extend `end` from `start` to `n - 1`, adding `nums[end]` to `sum`.
+4. If `length = end - start + 1` is between `l` and `r` (inclusive) and `sum > 0`, update `ans = min(ans, sum)`.
+5. Return `-1` if `ans == INT_MAX`, otherwise return `ans`.
 
+# Complexity
 
+- Time complexity: $O(n^2)$ — Nested loops evaluate all subarrays.
+- Space complexity: $O(1)$ — Only scalar tracking variables are used.
 
-Return the minimum sum of such a subarray. If no such subarray exists, return -1.
-
-
-
-A subarray is a contiguous non-empty sequence of elements within an array.
-
-
-
- 
-
-
-Example 1:
-
-
-
-
-
-Input: nums = [3, -2, 1, 4], l = 2, r = 3
-
-
-
-Output: 1
-
-
-
-Explanation:
-
-
-
-The subarrays of length between l = 2 and r = 3 where the sum is greater than 0 are:
-
-
-
-
-	[3, -2] with a sum of 1
-	[1, 4] with a sum of 5
-	[3, -2, 1] with a sum of 2
-	[-2, 1, 4] with a sum of 3
-
-
-
-
-Out of these, the subarray [3, -2] has a sum of 1, which is the smallest positive sum. Hence, the answer is 1.
-
-
-
-
-
-Example 2:
-
-
-
-
-
-Input: nums = [-2, 2, -3, 1], l = 2, r = 3
-
-
-
-Output: -1
-
-
-
-Explanation:
-
-
-
-There is no subarray of length between l and r that has a sum greater than 0. So, the answer is -1.
-
-
-
-
-
-Example 3:
-
-
-
-
-
-Input: nums = [1, 2, 3, 4], l = 2, r = 4
-
-
-
-Output: 3
-
-
-
-Explanation:
-
-
-
-The subarray [1, 2] has a length of 2 and the minimum sum greater than 0. So, the answer is 3.
-
-
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	1 <= nums.length <= 100
-	1 <= l <= r <= nums.length
-	-1000 <= nums[i] <= 1000
-
-## Examples
-
-Pending
-
-## Constraints
-
-- `[3, -2] with a sum of 1`
-- `[1, 4] with a sum of 5`
-- `[3, -2, 1] with a sum of 2`
-- `[-2, 1, 4] with a sum of 3`
-- `1 <= nums.length <= 100`
-- `1 <= l <= r <= nums.length`
-- `-1000 <= nums[i] <= 1000`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -170,25 +43,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`minimum-positive-sum-subarray.cpp`](minimum-positive-sum-subarray.cpp)_

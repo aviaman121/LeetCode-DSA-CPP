@@ -1,109 +1,21 @@
-# 15. 3Sum
+# Intuition
 
-- **Problem ID:** 15
-- **Title:** 3Sum
-- **Difficulty:** Medium
-- **Topics:** Arrays (LeetCode: Array), Two Pointers, Sorting
-- **Official LeetCode link:** [3sum](https://leetcode.com/problems/3sum/)
+Sorting the array lets us fix one element and use the two-pointer technique on the remaining subarray while easily skipping duplicate values.
 
-## Problem statement
+# Approach
 
-Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
+1. Sort `nums` in ascending order.
+2. Loop `i` from `0` to `n - 3`, skipping duplicate `nums[i]` values.
+3. Set `left = i + 1` and `right = n - 1`, and compute `sum = nums[i] + nums[left] + nums[right]`.
+4. If `sum == 0`, record the triplet, move both pointers inward, and skip duplicate values on `left` and `right`.
+5. If `sum < 0`, increment `left`; otherwise, decrement `right`.
 
+# Complexity
 
+- Time complexity: $O(n^2)$ — Sorting takes $O(n \log n)$, followed by an $O(n)$ loop with an $O(n)$ two-pointer scan.
+- Space complexity: $O(1)$ auxiliary space (excluding the output list and sorting stack space).
 
-Notice that the solution set must not contain duplicate triplets.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: nums = [-1,0,1,2,-1,-4]
-Output: [[-1,-1,2],[-1,0,1]]
-Explanation:
-nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0.
-nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0.
-nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0.
-The distinct triplets are [-1,0,1] and [-1,-1,2].
-Notice that the order of the output and the order of the triplets does not matter.
-
-
-
-Example 2:
-
-
-
-Input: nums = [0,1,1]
-Output: []
-Explanation: The only possible triplet does not sum up to 0.
-
-
-
-Example 3:
-
-
-
-Input: nums = [0,0,0]
-Output: [[0,0,0]]
-Explanation: The only possible triplet sums up to 0.
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	3 <= nums.length <= 3000
-	-105 <= nums[i] <= 105
-
-## Examples
-
-```text
-Input: nums = [-1,0,1,2,-1,-4]
-Output: [[-1,-1,2],[-1,0,1]]
-Explanation:
-nums[0] + nums[1] + nums[2] = (-1) + 0 + 1 = 0.
-nums[1] + nums[2] + nums[4] = 0 + 1 + (-1) = 0.
-nums[0] + nums[3] + nums[4] = (-1) + 2 + (-1) = 0.
-The distinct triplets are [-1,0,1] and [-1,-1,2].
-Notice that the order of the output and the order of the triplets does not matter.
-```
-
-```text
-Input: nums = [0,1,1]
-Output: []
-Explanation: The only possible triplet does not sum up to 0.
-```
-
-```text
-Input: nums = [0,0,0]
-Output: [[0,0,0]]
-Explanation: The only possible triplet sums up to 0.
-```
-
-## Constraints
-
-- `3 <= nums.length <= 3000`
-- `-105 <= nums[i] <= 105`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -150,25 +62,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`3sum.cpp`](3sum.cpp)_

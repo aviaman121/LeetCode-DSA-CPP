@@ -1,42 +1,18 @@
-# 2413. Smallest Even Multiple
+# Intuition
 
-- **Problem ID:** 2413
-- **Title:** Smallest Even Multiple
-- **Difficulty:** Easy
-- **Topics:** Mathematics (LeetCode: Math), Number Theory
-- **Official LeetCode link:** [smallest-even-multiple](https://leetcode.com/problems/smallest-even-multiple/)
+If `n` is already even, it is the smallest multiple of both `2` and `n`; otherwise, multiplying `n` by `2` gives the smallest even multiple.
 
-## Problem statement
+# Approach
 
-Given a positive integer n, return the smallest positive integer that is a multiple of both 2 and n.
+1. Check if `n % 2 == 0`.
+2. Return `n` if true, or `n * 2` if false.
 
-## Examples
+# Complexity
 
-```text
-Input: n = 5
-Output: 10
-Explanation: The smallest multiple of both 5 and 2 is 10.
-```
+- Time complexity: $O(1)$ — Constant-time modulo and multiplication.
+- Space complexity: $O(1)$ — No extra memory used.
 
-```text
-Input: n = 6
-Output: 6
-Explanation: The smallest multiple of both 6 and 2 is 6. Note that a number is a multiple of itself.
-```
-
-## Constraints
-
-- `1 <= n <= 150`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 class Solution {
@@ -46,25 +22,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`smallest-even-multiple.cpp`](smallest-even-multiple.cpp)_

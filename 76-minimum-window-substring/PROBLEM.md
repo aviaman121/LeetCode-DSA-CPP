@@ -1,113 +1,20 @@
-# 76. Minimum Window Substring
+# Intuition
 
-- **Problem ID:** 76
-- **Title:** Minimum Window Substring
-- **Difficulty:** Hard
-- **Topics:** Hashing (LeetCode: Hash Table), Strings (LeetCode: String), Sliding Window
-- **Official LeetCode link:** [minimum-window-substring](https://leetcode.com/problems/minimum-window-substring/)
+Use a sliding window with a frequency array of size 128 to track required characters from `t`, expanding `right` until all characters are covered and then shrinking `left` to minimize the window.
 
-## Problem statement
+# Approach
 
-Given two strings s and t of lengths m and n respectively, return the minimum window substring of s such that every character in t (including duplicates) is included in the window. If there is no such substring, return the empty string "".
+1. Populate `freq[128]` with character counts from `t` and set `required = t.size()`.
+2. Expand `right` over `s`: if `freq[s[right]] > 0`, decrement `required`; then decrement `freq[s[right]]`.
+3. While `required == 0`, update `minLen` and `start` if the current window is smaller, then increment `freq[s[left]]` (and `required` if `freq[s[left]] > 0`) and advance `left`.
+4. Return `""` if `minLen == INT_MAX`, otherwise return `s.substr(start, minLen)`.
 
+# Complexity
 
+- Time complexity: $O(|s| + |t|)$ — Both `left` and `right` traverse `s` at most once after counting `t`.
+- Space complexity: $O(1)$ — Fixed-size array of 128 ASCII integers.
 
-The testcases will be generated such that the answer is unique.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: s = "ADOBECODEBANC", t = "ABC"
-Output: "BANC"
-Explanation: The minimum window substring "BANC" includes 'A', 'B', and 'C' from string t.
-
-
-
-Example 2:
-
-
-
-Input: s = "a", t = "a"
-Output: "a"
-Explanation: The entire string s is the minimum window.
-
-
-
-Example 3:
-
-
-
-Input: s = "a", t = "aa"
-Output: ""
-Explanation: Both 'a's from t must be included in the window.
-Since the largest window of s only has one 'a', return empty string.
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	m == s.length
-	n == t.length
-	1 <= m, n <= 105
-	s and t consist of uppercase and lowercase English letters.
-
-
-
-
- 
-
-
-Follow up: Could you find an algorithm that runs in O(m + n) time?
-
-## Examples
-
-```text
-Input: s = "ADOBECODEBANC", t = "ABC"
-Output: "BANC"
-Explanation: The minimum window substring "BANC" includes 'A', 'B', and 'C' from string t.
-```
-
-```text
-Input: s = "a", t = "a"
-Output: "a"
-Explanation: The entire string s is the minimum window.
-```
-
-```text
-Input: s = "a", t = "aa"
-Output: ""
-Explanation: Both 'a's from t must be included in the window.
-Since the largest window of s only has one 'a', return empty string.
-```
-
-## Constraints
-
-- `m == s.length`
-- `n == t.length`
-- `1 <= m, n <= 105`
-- `s and t consist of uppercase and lowercase English letters.`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -161,25 +68,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`minimum-window-substring.cpp`](minimum-window-substring.cpp)_

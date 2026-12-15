@@ -1,93 +1,21 @@
-# 16. 3Sum Closest
+# Intuition
 
-- **Problem ID:** 16
-- **Title:** 3Sum Closest
-- **Difficulty:** Medium
-- **Topics:** Arrays (LeetCode: Array), Two Pointers, Sorting
-- **Official LeetCode link:** [3sum-closest](https://leetcode.com/problems/3sum-closest/)
+Sort the array so that for each fixed first element, two pointers can adjust the triplet sum toward `target` and track the closest sum seen.
 
-## Problem statement
+# Approach
 
-You are given an integer array nums of length n and an integer target.
+1. Sort `nums` and initialize `closestSum = nums[0] + nums[1] + nums[2]`.
+2. For each index `i` from `0` to `n - 3`, set `left = i + 1` and `right = n - 1`.
+3. Compute `sum = nums[i] + nums[left] + nums[right]` and update `closestSum` if `abs(sum - target) < abs(closestSum - target)`.
+4. Return `sum` immediately if `sum == target`; otherwise increment `left` if `sum < target` or decrement `right` if `sum > target`.
+5. Return `closestSum` after all iterations.
 
+# Complexity
 
+- Time complexity: $O(n^2)$ — Sorting takes $O(n \log n)$, and the nested two-pointer search takes $O(n^2)$.
+- Space complexity: $O(1)$ auxiliary space (excluding sorting stack space).
 
-Find three integers at distinct indices in nums such that the sum is closest to target.
-
-
-
-Return the sum of the three integers.
-
-
-
-You may assume that each input would have exactly one solution.
-
-
-
- 
-
-
-Example 1:
-
-
-
-Input: nums = [-1,2,1,-4], target = 1
-Output: 2
-Explanation: The sum that is closest to the target is 2. (-1 + 2 + 1 = 2).
-
-
-
-Example 2:
-
-
-
-Input: nums = [0,0,0], target = 1
-Output: 0
-Explanation: The sum that is closest to the target is 0. (0 + 0 + 0 = 0).
-
-
-
- 
-
-
-Constraints:
-
-
-
-
-	3 <= nums.length <= 500
-	-1000 <= nums[i] <= 1000
-	-104 <= target <= 104
-
-## Examples
-
-```text
-Input: nums = [-1,2,1,-4], target = 1
-Output: 2
-Explanation: The sum that is closest to the target is 2. (-1 + 2 + 1 = 2).
-```
-
-```text
-Input: nums = [0,0,0], target = 1
-Output: 0
-Explanation: The sum that is closest to the target is 0. (0 + 0 + 0 = 0).
-```
-
-## Constraints
-
-- `3 <= nums.length <= 500`
-- `-1000 <= nums[i] <= 1000`
-- `-104 <= target <= 104`
-
-## Intuition
-
-Pending
-
-## Step-by-step approach
-
-Pending
-
-## C++ solution
+# Code
 
 ```cpp
 
@@ -126,25 +54,3 @@ public:
     }
 };
 ```
-
-## Dry run
-
-Pending
-
-## Time complexity
-
-Pending
-
-## Space complexity
-
-Pending
-
-## Edge cases
-
-Pending
-
-## Runtime and memory usage
-
-Pending
-
-_Source file: [`3sum-closest.cpp`](3sum-closest.cpp)_
