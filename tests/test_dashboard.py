@@ -1,5 +1,6 @@
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -28,37 +29,154 @@ def add_solution(root, folder_name, slug, title, source="class Solution {};"):
 
 
 class DashboardTests(unittest.TestCase):
-    def test_existing_problem_1281_metadata_and_doc(self):
-        root = Path(__file__).resolve().parents[1]
-        metadata = dashboard._load_metadata(root / "data" / "problems.json")
-        self.assertIn(
-            "subtract-the-product-and-sum-of-digits-of-an-integer",
-            metadata,
-        )
-        item = metadata["subtract-the-product-and-sum-of-digits-of-an-integer"]
-        self.assertEqual(item["question_id"], 1281)
-        self.assertEqual(item["title"], "Subtract the Product and Sum of Digits of an Integer")
-        self.assertEqual(item["difficulty"], "Easy")
-        self.assertEqual(item["topics"], ["Math"])
+    def test_internal_id_folder_uses_frontend_id_and_template(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            add_solution(
+                root,
+                "1406-subtract-the-product-and-sum-of-digits-of-an-integer",
+                "subtract-the-product-and-sum-of-digits-of-an-integer",
+                "1406. Subtract the Product and Sum of Digits of an Integer",
+                source="class Solution {\npublic:\n    int subtractProductAndSum(int n) { return 0; }\n};\n",
+            )
+            metadata = {
+                "subtract-the-product-and-sum-of-digits-of-an-integer": {
+                    "question_id": 1281,
+                    "title": "Subtract the Product and Sum of Digits of an Integer",
+                    "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+                    "difficulty": "Easy",
+                    "topics": ["Math"],
+                }
+            }
+            outputs = dashboard.build_outputs(root, metadata)
+            readme = outputs[root / "README.md"]
+            math_index = outputs[root / "topics" / "Mathematics.md"]
+            doc_path = root / "1406-subtract-the-product-and-sum-of-digits-of-an-integer" / "PROBLEM.md"
+            doc = outputs[doc_path]
+            self.assertIn("| **1** | 1 | 0 | 0 | 0 |", readme)
+            self.assertIn("| 1281 | [Subtract the Product and Sum of Digits of an Integer](", math_index)
+            self.assertIn("# Intuition", doc)
+            self.assertIn("# Approach", doc)
+            self.assertIn("# Complexity", doc)
+            self.assertIn("- Time complexity:", doc)
+            self.assertIn("- Space complexity:", doc)
+            self.assertIn("# Code", doc)
+            self.assertIn("int subtractProductAndSum(int n)", doc)
+            self.assertNotIn("Pending", doc)
+            self.assertNotIn("Dry run", doc)
+            self.assertNotIn("Edge cases", doc)
+            self.assertNotIn("Runtime and memory usage", doc)
 
-        outputs = dashboard.build_outputs(root, metadata)
-        readme = outputs[root / "README.md"]
-        math_index = outputs[root / "topics" / "Mathematics.md"]
-        doc_path = root / "1406-subtract-the-product-and-sum-of-digits-of-an-integer" / "PROBLEM.md"
-        doc = outputs[doc_path]
-        self.assertIn("| **24** | 11 | 11 | 2 | 0 |", readme)
-        self.assertIn("| 1281 | [Subtract the Product and Sum of Digits of an Integer](", math_index)
-        self.assertIn("# Intuition", doc)
-        self.assertIn("# Approach", doc)
-        self.assertIn("# Complexity", doc)
-        self.assertIn("- Time complexity:", doc)
-        self.assertIn("- Space complexity:", doc)
-        self.assertIn("# Code", doc)
-        self.assertIn("int subtractProductAndSum(int n)", doc)
-        self.assertNotIn("Pending", doc)
-        self.assertNotIn("Dry run", doc)
-        self.assertNotIn("Edge cases", doc)
-        self.assertNotIn("Runtime and memory usage", doc)
+    def test_empty_repository_generates_valid_dashboard(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            outputs, changed = dashboard._generate(root, allow_fetch=False)
+            self.assertFalse(changed)
+            readme = outputs[root / "README.md"]
+            self.assertIn("| **0** | 0 | 0 | 0 | 0 |", readme)
+            self.assertIn("_No solutions indexed yet._", readme)
+            dashboard._write_outputs(outputs, check=False)
+            self.assertFalse(dashboard._write_outputs(dashboard.build_outputs(root, {}), check=True))
+
+    def test_scaling_fixtures_1_24_25_50_100_500_1000_problems(self):
+        difficulties = ("Easy", "Medium", "Hard")
+        topics = ("Array", "Hash Table", "Math")
+        for count in (1, 24, 25, 50, 100, 500, 1000):
+            with self.subTest(problem_count=count):
+                with tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    metadata = {}
+                    expected_counts = {d: 0 for d in difficulties}
+                    for index in range(1, count + 1):
+                        slug = f"problem-{index}"
+                        difficulty = difficulties[(index - 1) % len(difficulties)]
+                        topic = topics[(index - 1) % len(topics)]
+                        expected_counts[difficulty] += 1
+                        folder_name = f"{index:04d}-{slug}"
+                        _, source = add_solution(root, folder_name, slug, f"{index}. Problem {index}")
+                        os.utime(source, (1_700_000_000 + index * 60, 1_700_000_000 + index * 60))
+                        metadata[slug] = {
+                            "question_id": index,
+                            "title": f"Problem {index}",
+                            "slug": slug,
+                            "difficulty": difficulty,
+                            "topics": [topic],
+                        }
+                    outputs = dashboard.build_outputs(root, metadata)
+                    readme = outputs[root / "README.md"]
+                    self.assertIn(
+                        f"| **{count}** | {expected_counts['Easy']} | {expected_counts['Medium']} | {expected_counts['Hard']} | 0 |",
+                        readme,
+                    )
+                    recent_section = readme.split("## Recently solved")[1].split("**Last successful")[0]
+                    recent_rows = [line for line in recent_section.splitlines() if line.startswith("| ") and not line.startswith("| # ")]
+                    self.assertEqual(len(recent_rows), min(10, count))
+                    self.assertTrue(recent_rows[0].startswith(f"| {count} |"))
+                    dashboard._write_outputs(outputs, check=False)
+                    self.assertFalse(dashboard._write_outputs(dashboard.build_outputs(root, metadata), check=True))
+
+    def test_leading_zero_and_multiple_extension_formats(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            # Leading zero folder with LeetHub v3 style
+            f1 = root / "0258-add-digits"
+            f1.mkdir()
+            (f1 / "README.md").write_text(
+                '<h2><a href="https://leetcode.com/problems/add-digits">258. Add Digits</a></h2><h3>Easy</h3><hr><p>Add digits.</p>',
+                encoding="utf-8",
+            )
+            (f1 / "0258-add-digits.cpp").write_text("class Solution {};", encoding="utf-8")
+
+            # Internal ID vs Frontend ID folder with .cc extension and markdown README
+            f2 = root / "1992-find-all-groups-of-farmland"
+            f2.mkdir()
+            (f2 / "README.md").write_text(
+                "# [2103. Find All Groups of Farmland](https://leetcode.com/problems/find-all-groups-of-farmland)\n**Medium**\n",
+                encoding="utf-8",
+            )
+            (f2 / "solution.cc").write_text("class Solution {};", encoding="utf-8")
+
+            metadata = {
+                "add-digits": {
+                    "question_id": 258,
+                    "title": "Add Digits",
+                    "slug": "add-digits",
+                    "difficulty": "Easy",
+                    "topics": ["Math"],
+                },
+                "find-all-groups-of-farmland": {
+                    "question_id": 1992,
+                    "title": "Find All Groups of Farmland",
+                    "slug": "find-all-groups-of-farmland",
+                    "difficulty": "Medium",
+                    "topics": ["Array"],
+                },
+            }
+            outputs = dashboard.build_outputs(root, metadata)
+            readme = outputs[root / "README.md"]
+            self.assertIn("| **2** | 1 | 1 | 0 | 0 |", readme)
+            self.assertIn("| 258 | [Add Digits](0258-add-digits/PROBLEM.md)", readme)
+            self.assertIn("| 1992 | [Find All Groups of Farmland](1992-find-all-groups-of-farmland/PROBLEM.md)", readme)
+
+    def test_same_day_and_different_day_chronological_ordering(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _, s1 = add_solution(root, "1-first", "first", "First")
+            _, s2 = add_solution(root, "2-second", "second", "Second")
+            _, s3 = add_solution(root, "3-third", "third", "Third")
+            os.utime(s1, (1_700_000_100, 1_700_000_100))
+            os.utime(s2, (1_700_000_200, 1_700_000_200))
+            os.utime(s3, (1_700_100_000, 1_700_100_000))
+            metadata = {
+                "first": {"question_id": 1, "title": "First", "slug": "first", "difficulty": "Easy", "topics": ["Math"]},
+                "second": {"question_id": 2, "title": "Second", "slug": "second", "difficulty": "Easy", "topics": ["Math"]},
+                "third": {"question_id": 3, "title": "Third", "slug": "third", "difficulty": "Easy", "topics": ["Math"]},
+            }
+            readme = dashboard.build_outputs(root, metadata)[root / "README.md"]
+            pos_3 = readme.index("| 3 | [Third]")
+            pos_2 = readme.index("| 2 | [Second]")
+            pos_1 = readme.index("| 1 | [First]")
+            self.assertTrue(pos_3 < pos_2 < pos_1)
 
     def test_duplicate_solution_folders_count_once(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -221,11 +339,20 @@ class DashboardTests(unittest.TestCase):
                 "difficulty": "Easy",
                 "topics": ["Math"],
             }
-            with patch.object(dashboard, "_fetch_metadata_with_retry", return_value=verified):
+            with patch.object(dashboard, "_fetch_metadata_with_retry", return_value=dict(verified)):
                 retried_outputs, changed = dashboard._generate(root, allow_fetch=True)
             self.assertTrue(changed)
             self.assertIn("# Code", retried_outputs[folder / "PROBLEM.md"])
             self.assertNotIn("Pending metadata", retried_outputs[root / "README.md"])
+            recovered_cache = json.loads((root / "data" / "problems.json").read_text())["sample"]
+            self.assertIn("submitted_at", recovered_cache)
+            self.assertIn("recovered_at", recovered_cache)
+
+            # Repeated run with unchanged data produces no changes and preserves timestamp
+            dashboard._write_outputs(retried_outputs, check=False)
+            repeated_outputs, repeated_changed = dashboard._generate(root, allow_fetch=True)
+            self.assertFalse(repeated_changed)
+            self.assertFalse(dashboard._write_outputs(repeated_outputs, check=True))
 
     def test_failed_dashboard_replacement_preserves_previous_readme(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -308,7 +435,8 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("concurrency:", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
         self.assertIn("ref: ${{ github.ref }}", workflow)
-        self.assertIn("git rebase", workflow)
+        self.assertIn("git reset --hard", workflow)
+        self.assertIn('git commit -m "chore(dashboard): update problem statistics"', workflow)
         self.assertIn("git diff --cached --quiet", workflow)
         self.assertIn('git config user.name "github-actions[bot]"', workflow)
 

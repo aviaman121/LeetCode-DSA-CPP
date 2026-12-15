@@ -151,10 +151,15 @@ def parse_leetsync_readme(path: Path) -> dict[str, Any]:
         raise DashboardError(f"Cannot find a canonical LeetCode problem URL in {path}")
 
     slug = link_match.group(1).lower()
-    title_match = re.search(r"<h2\b[^>]*>(.*?)</h2>", raw, flags=re.IGNORECASE | re.DOTALL)
-    title = _clean_html(title_match.group(1)) if title_match else ""
+    title_match = re.search(r"<h[12]\b[^>]*>(.*?)</h[12]>", raw, flags=re.IGNORECASE | re.DOTALL)
+    if title_match:
+        title = _clean_html(title_match.group(1))
+    else:
+        md_title = re.search(r"^#{1,2}\s+\[?([^\]\n]+)\]?", raw, flags=re.MULTILINE)
+        title = md_title.group(1).strip() if md_title else slug.replace("-", " ").title()
+
     difficulty_match = re.search(
-        r"(?:Difficulty[-: ]|<h3>\s*)(Easy|Medium|Hard)",
+        r"(?:Difficulty[-:\s]*|<h[23][^>]*>\s*|\*\*)(Easy|Medium|Hard)",
         raw,
         flags=re.IGNORECASE,
     )
@@ -174,8 +179,8 @@ def parse_leetsync_readme(path: Path) -> dict[str, Any]:
 
     examples = parser._pre
     constraints = parser._items
-    if not title or difficulty not in DIFFICULTIES or not statement:
-        raise DashboardError(f"LeetSync README has incomplete title, difficulty, or statement: {path}")
+    if not title:
+        raise DashboardError(f"LeetSync README has no problem title: {path}")
 
     return {
         "slug": slug,
@@ -278,6 +283,12 @@ def _validate_metadata(slug: str, metadata: dict[str, Any]) -> None:
         isinstance(topic, str) and topic.strip() for topic in metadata["topics"]
     ):
         raise DashboardError(f"Invalid topic metadata for {slug}")
+    for timestamp_key in ("submitted_at", "recovered_at"):
+        if timestamp_key in metadata and (
+            not isinstance(metadata[timestamp_key], str)
+            or not metadata[timestamp_key].strip()
+        ):
+            raise DashboardError(f"Invalid {timestamp_key} metadata for {slug}")
 
 
 def _source_folders(root: Path) -> list[tuple[Path, Path]]:
@@ -323,18 +334,24 @@ def _preserved_sections(path: Path) -> dict[str, str]:
 
 
 def _git_timestamp(root: Path, source: Path) -> int:
-    relative = source.relative_to(root).as_posix()
+    if (root / ".git").exists():
+        relative = source.relative_to(root).as_posix()
+        try:
+            result = subprocess.run(
+                ["git", "log", "-1", "--format=%ct", "--", relative],
+                cwd=root,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            if result.returncode == 0 and result.stdout.strip().isdigit():
+                return int(result.stdout.strip())
+        except OSError:
+            pass
     try:
-        result = subprocess.run(
-            ["git", "log", "-1", "--format=%ct", "--", relative],
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
-        )
+        return int(source.stat().st_mtime)
     except OSError:
         return 0
-    return int(result.stdout.strip()) if result.returncode == 0 and result.stdout.strip().isdigit() else 0
 
 
 def _submission_metrics(root: Path, source: Path) -> tuple[str, str] | None:
@@ -562,7 +579,7 @@ def _dashboard(
             metadata = problem["metadata"]
             doc = f"{problem['folder'].name}/PROBLEM.md"
             source = f"{problem['folder'].name}/{problem['source'].name}"
-            topic_names = ", ".join(problem["topics"]) or "Pending"
+            topic_names = ", ".join(problem["topics"]) or ", ".join(metadata["topics"]) or "—"
             lines.append(
                 f"| {metadata['question_id']} | [{metadata['title']}]({doc}) | "
                 f"{metadata['difficulty']} | {topic_names} | [C++](<{source}>) |"
@@ -736,7 +753,7 @@ def _generate(root: Path, allow_fetch: bool) -> tuple[dict[Path, str], bool]:
     metadata_path = root / "data" / "problems.json"
     metadata = _load_metadata(metadata_path)
     metadata_changed = False
-    for folder, _source in _source_folders(root):
+    for folder, source in _source_folders(root):
         parsed = parse_leetsync_readme(folder / "README.md")
         slug = parsed["slug"]
         if not _is_pending_metadata(metadata.get(slug)):
@@ -746,7 +763,16 @@ def _generate(root: Path, allow_fetch: bool) -> tuple[dict[Path, str], bool]:
                 metadata[slug] = {"slug": slug, "status": "pending"}
             continue
         try:
-            metadata[slug] = _fetch_metadata_with_retry(slug)
+            fetched = _fetch_metadata_with_retry(slug)
+            submitted_ts = _git_timestamp(root, source)
+            if submitted_ts > 0:
+                fetched["submitted_at"] = datetime.fromtimestamp(
+                    submitted_ts, tz=timezone.utc
+                ).strftime("%Y-%m-%dT%H:%M:%SZ")
+            fetched["recovered_at"] = datetime.now(timezone.utc).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+            metadata[slug] = fetched
             metadata_changed = True
         except DashboardError as error:
             print(f"warning: metadata remains pending for {slug}: {error}", file=sys.stderr)
