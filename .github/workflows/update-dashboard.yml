@@ -2,15 +2,10 @@ name: Update LeetCode dashboard
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */6 * * *"
   push:
     branches:
       - main
-    paths:
-      # Generated Markdown/JSON commits do not match these source-only paths.
-      - "**/*.cpp"
-      - "**/*.cc"
-      - "**/*.cxx"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +17,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the latest branch state

@@ -7,9 +7,11 @@ import argparse
 import html
 from html.parser import HTMLParser
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -720,11 +722,32 @@ def _load_metadata(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def _write_metadata(path: Path, metadata: dict[str, dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
+    _write_text_atomically(
+        path,
         json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
     )
+
+
+def _write_text_atomically(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+            temporary_file.write(content)
+            temporary_file.flush()
+            os.fsync(temporary_file.fileno())
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
 
 
 def _generate(root: Path, allow_fetch: bool) -> tuple[dict[Path, str], bool]:
@@ -756,15 +779,15 @@ def _generate(root: Path, allow_fetch: bool) -> tuple[dict[Path, str], bool]:
 
 def _write_outputs(outputs: dict[Path, str], check: bool) -> bool:
     changed = False
-    for path, content in outputs.items():
+    ordered_outputs = sorted(outputs.items(), key=lambda item: item[0].name == "README.md")
+    for path, content in ordered_outputs:
         if path.is_file() and path.read_text(encoding="utf-8") == content:
             continue
         changed = True
         if check:
             print(f"Out of date: {path}", file=sys.stderr)
         else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8")
+            _write_text_atomically(path, content)
     return changed
 
 

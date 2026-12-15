@@ -234,6 +234,31 @@ class DashboardTests(unittest.TestCase):
             self.assertIn("# 81. Sample", retried_outputs[folder / "PROBLEM.md"])
             self.assertNotIn("Pending metadata", retried_outputs[root / "README.md"])
 
+    def test_failed_dashboard_replacement_preserves_previous_readme(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            readme = root / "README.md"
+            readme.write_text("Previously valid dashboard\n", encoding="utf-8")
+            topic_index = root / "topics" / "Mathematics.md"
+            outputs = {
+                readme: "New dashboard\n",
+                topic_index: "New topic index\n",
+            }
+            original_replace = dashboard.os.replace
+
+            def fail_readme_replace(source, destination):
+                if Path(destination) == readme:
+                    raise OSError("simulated disk failure")
+                original_replace(source, destination)
+
+            with patch.object(dashboard.os, "replace", side_effect=fail_readme_replace):
+                with self.assertRaisesRegex(OSError, "simulated disk failure"):
+                    dashboard._write_outputs(outputs, check=False)
+
+            self.assertEqual(readme.read_text(encoding="utf-8"), "Previously valid dashboard\n")
+            self.assertEqual(topic_index.read_text(encoding="utf-8"), "New topic index\n")
+            self.assertEqual(list(root.rglob("*.tmp")), [])
+
     def test_metadata_request_uses_timeout_and_parses_official_fields(self):
         response = {
             "data": {
@@ -259,10 +284,13 @@ class DashboardTests(unittest.TestCase):
             dashboard.METADATA_TIMEOUT_SECONDS,
         )
 
-    def test_reconciliation_workflow_serializes_pushes_and_has_daily_trigger(self):
+    def test_reconciliation_workflow_serializes_pushes_and_has_scheduled_reconciliation(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github" / "workflows" / "update-dashboard.yml").read_text()
-        self.assertIn('cron: "17 3 * * *"', workflow)
+        self.assertIn('cron: "17 */6 * * *"', workflow)
+        self.assertIn("push:\n    branches:\n      - main", workflow)
+        self.assertNotIn("paths:", workflow)
+        self.assertIn("if: github.actor != 'github-actions[bot]'", workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("concurrency:", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
