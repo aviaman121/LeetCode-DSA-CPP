@@ -54,3 +54,15 @@ The verified total is exact.
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Math
+|  |
+| ------- |
+| [1342-number-of-steps-to-reduce-a-number-to-zero](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1342-number-of-steps-to-reduce-a-number-to-zero) |
+## Bit Manipulation
+|  |
+| ------- |
+| [1342-number-of-steps-to-reduce-a-number-to-zero](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1342-number-of-steps-to-reduce-a-number-to-zero) |
+<!---LeetCode Topics End-->
