@@ -1,0 +1,70 @@
+name: Update LeetCode dashboard
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      # Generated Markdown/JSON commits do not match these source-only paths.
+      - "**/*.cpp"
+      - "**/*.cc"
+      - "**/*.cxx"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leetcode-dashboard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the latest branch state
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Test dashboard generator
+        run: python -m unittest discover -s tests -v
+      - name: Generate dashboard and problem indexes
+        run: python scripts/leetcode_dashboard.py --update
+      - name: Verify generated files are current
+        run: python scripts/leetcode_dashboard.py --check
+      - name: Commit generated documentation when changed
+        run: |
+          set -e
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No generated documentation changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update LeetCode dashboard" \
+            -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            python scripts/leetcode_dashboard.py --update
+            python scripts/leetcode_dashboard.py --check
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Reconcile LeetCode dashboard" \
+                -m "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+            fi
+          done
