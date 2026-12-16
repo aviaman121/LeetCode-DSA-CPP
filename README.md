@@ -54,3 +54,27 @@ The verified total is exact.
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Math
+|  |
+| ------- |
+| [2427-number-of-common-factors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/2427-number-of-common-factors) |
+## Enumeration
+|  |
+| ------- |
+| [2427-number-of-common-factors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/2427-number-of-common-factors) |
+## Number Theory
+|  |
+| ------- |
+| [2427-number-of-common-factors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/2427-number-of-common-factors) |
+## Euclidean Algorithm
+|  |
+| ------- |
+| [2427-number-of-common-factors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/2427-number-of-common-factors) |
+## Greatest Common Divisor
+|  |
+| ------- |
+| [2427-number-of-common-factors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/2427-number-of-common-factors) |
+<!---LeetCode Topics End-->
