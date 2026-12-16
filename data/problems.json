@@ -242,6 +242,17 @@
     ],
     "uploaded_at": "2026-12-16T09:06:57Z"
   },
+  "perfect-number": {
+    "difficulty": "Easy",
+    "question_id": 507,
+    "recovered_at": "2026-12-16T12:15:19Z",
+    "slug": "perfect-number",
+    "title": "Perfect Number",
+    "topics": [
+      "Math"
+    ],
+    "uploaded_at": "2026-12-16T12:15:07Z"
+  },
   "remove-duplicates-from-sorted-list": {
     "difficulty": "Easy",
     "question_id": 83,

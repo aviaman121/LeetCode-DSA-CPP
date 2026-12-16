@@ -10,6 +10,7 @@
 | 13 | [Roman to Integer](../13-roman-to-integer/PROBLEM.md) | Easy | [Docs](../13-roman-to-integer/PROBLEM.md) | [C++](<../13-roman-to-integer/roman-to-integer.cpp>) |
 | 202 | [Happy Number](../202-happy-number/PROBLEM.md) | Easy | [Docs](../202-happy-number/PROBLEM.md) | [C++](<../202-happy-number/happy-number.cpp>) |
 | 258 | [Add Digits](../0258-add-digits/PROBLEM.md) | Easy | [Docs](../0258-add-digits/PROBLEM.md) | [C++](<../0258-add-digits/0258-add-digits.cpp>) |
+| 507 | [Perfect Number](../0507-perfect-number/PROBLEM.md) | Easy | [Docs](../0507-perfect-number/PROBLEM.md) | [C++](<../0507-perfect-number/0507-perfect-number.cpp>) |
 | 509 | [Fibonacci Number](../0509-fibonacci-number/PROBLEM.md) | Easy | [Docs](../0509-fibonacci-number/PROBLEM.md) | [C++](<../0509-fibonacci-number/0509-fibonacci-number.cpp>) |
 | 1281 | [Subtract the Product and Sum of Digits of an Integer](../1406-subtract-the-product-and-sum-of-digits-of-an-integer/PROBLEM.md) | Easy | [Docs](../1406-subtract-the-product-and-sum-of-digits-of-an-integer/PROBLEM.md) | [C++](<../1406-subtract-the-product-and-sum-of-digits-of-an-integer/subtract-the-product-and-sum-of-digits-of-an-integer.cpp>) |
 | 1342 | [Number of Steps to Reduce a Number to Zero](../1342-number-of-steps-to-reduce-a-number-to-zero/PROBLEM.md) | Easy | [Docs](../1342-number-of-steps-to-reduce-a-number-to-zero/PROBLEM.md) | [C++](<../1342-number-of-steps-to-reduce-a-number-to-zero/1342-number-of-steps-to-reduce-a-number-to-zero.cpp>) |
