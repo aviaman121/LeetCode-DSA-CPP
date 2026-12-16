@@ -54,3 +54,27 @@ The verified total is exact.
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Math
+|  |
+| ------- |
+| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
+## Enumeration
+|  |
+| ------- |
+| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
+## Number Theory
+|  |
+| ------- |
+| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
+## Prime Factorization
+|  |
+| ------- |
+| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
+## Sieve Theory
+|  |
+| ------- |
+| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
+<!---LeetCode Topics End-->
