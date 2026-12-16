@@ -47,18 +47,10 @@ The verified total is exact.
 | 3364 | [Minimum Positive Sum Subarray ](3364-minimum-positive-sum-subarray/PROBLEM.md) | Easy | Arrays, Sliding Window | [C++](<3364-minimum-positive-sum-subarray/minimum-positive-sum-subarray.cpp>) |
 | 977 | [Squares of a Sorted Array](977-squares-of-a-sorted-array/PROBLEM.md) | Easy | Arrays, Two Pointers | [C++](<977-squares-of-a-sorted-array/squares-of-a-sorted-array.cpp>) |
 
-**Last successful dashboard update (UTC):** 2026-12-16 12:15 UTC
+**Last successful dashboard update (UTC):** 2026-12-16 12:16 UTC
 
 ## Repository notes
 
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-|  |
-| ------- |
-| [0507-perfect-number](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0507-perfect-number) |
-<!---LeetCode Topics End-->
