@@ -314,6 +314,21 @@
       "Math"
     ]
   },
+  "three-divisors": {
+    "difficulty": "Easy",
+    "question_id": 1952,
+    "recovered_at": "2026-12-16T11:50:28Z",
+    "slug": "three-divisors",
+    "title": "Three Divisors",
+    "topics": [
+      "Math",
+      "Enumeration",
+      "Number Theory",
+      "Prime Factorization",
+      "Sieve Theory"
+    ],
+    "uploaded_at": "2026-12-16T11:50:19Z"
+  },
   "two-sum-ii-input-array-is-sorted": {
     "difficulty": "Medium",
     "question_id": 167,

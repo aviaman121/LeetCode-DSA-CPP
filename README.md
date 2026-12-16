@@ -3,8 +3,8 @@
 Accepted C++ solutions synced by LeetSync, indexed by verified LeetCode metadata.
 Original LeetSync folders and solution files remain in place.
 
-![Verified](https://img.shields.io/badge/solved-29-brightgreen?style=flat-square)
-![Easy](https://img.shields.io/badge/Easy-15-brightgreen?style=flat-square)
+![Verified](https://img.shields.io/badge/solved-30-brightgreen?style=flat-square)
+![Easy](https://img.shields.io/badge/Easy-16-brightgreen?style=flat-square)
 ![Medium](https://img.shields.io/badge/Medium-12-orange?style=flat-square)
 ![Hard](https://img.shields.io/badge/Hard-2-red?style=flat-square)
 ![Metadata pending](https://img.shields.io/badge/metadata%20pending-0-lightgrey?style=flat-square)
@@ -13,7 +13,7 @@ Original LeetSync folders and solution files remain in place.
 
 | Verified solved | Easy | Medium | Hard | Metadata pending |
 |---:|---:|---:|---:|---:|
-| **29** | 15 | 12 | 2 | 0 |
+| **30** | 16 | 12 | 2 | 0 |
 
 The verified total is exact.
 
@@ -21,7 +21,7 @@ The verified total is exact.
 
 | Topic | Problems | Topic | Problems |
 |---|---:|---|---:|
-| [Mathematics](topics/Mathematics.md) | 13 | [Arrays](topics/Arrays.md) | 11 |
+| [Mathematics](topics/Mathematics.md) | 14 | [Arrays](topics/Arrays.md) | 11 |
 | [Strings](topics/Strings.md) | 3 | [Hashing](topics/Hashing.md) | 6 |
 | [Two Pointers](topics/Two%20Pointers.md) | 8 | [Sliding Window](topics/Sliding%20Window.md) | 5 |
 | [Binary Search](topics/Binary%20Search.md) | 4 | [Linked Lists](topics/Linked%20Lists.md) | 4 |
@@ -36,6 +36,7 @@ The verified total is exact.
 
 | # | Problem | Difficulty | Topics | Solution |
 |---:|---|---|---|---|
+| 1952 | [Three Divisors](1952-three-divisors/PROBLEM.md) | Easy | Mathematics | [C++](<1952-three-divisors/1952-three-divisors.cpp>) |
 | 2427 | [Number of Common Factors](2427-number-of-common-factors/PROBLEM.md) | Easy | Mathematics | [C++](<2427-number-of-common-factors/2427-number-of-common-factors.cpp>) |
 | 509 | [Fibonacci Number](0509-fibonacci-number/PROBLEM.md) | Easy | Dynamic Programming, Mathematics, Recursion | [C++](<0509-fibonacci-number/0509-fibonacci-number.cpp>) |
 | 9 | [Palindrome Number](0009-palindrome-number/PROBLEM.md) | Easy | Mathematics | [C++](<0009-palindrome-number/0009-palindrome-number.cpp>) |
@@ -45,36 +46,11 @@ The verified total is exact.
 | 3364 | [Minimum Positive Sum Subarray ](3364-minimum-positive-sum-subarray/PROBLEM.md) | Easy | Arrays, Sliding Window | [C++](<3364-minimum-positive-sum-subarray/minimum-positive-sum-subarray.cpp>) |
 | 977 | [Squares of a Sorted Array](977-squares-of-a-sorted-array/PROBLEM.md) | Easy | Arrays, Two Pointers | [C++](<977-squares-of-a-sorted-array/squares-of-a-sorted-array.cpp>) |
 | 904 | [Fruit Into Baskets](904-fruit-into-baskets/PROBLEM.md) | Medium | Arrays, Hashing, Sliding Window | [C++](<904-fruit-into-baskets/fruit-into-baskets.cpp>) |
-| 424 | [Longest Repeating Character Replacement](424-longest-repeating-character-replacement/PROBLEM.md) | Medium | Hashing, Sliding Window, Strings | [C++](<424-longest-repeating-character-replacement/longest-repeating-character-replacement.cpp>) |
 
-**Last successful dashboard update (UTC):** 2026-12-16 11:24 UTC
+**Last successful dashboard update (UTC):** 2026-12-16 11:50 UTC
 
 ## Repository notes
 
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-|  |
-| ------- |
-| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
-## Enumeration
-|  |
-| ------- |
-| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
-## Number Theory
-|  |
-| ------- |
-| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
-## Prime Factorization
-|  |
-| ------- |
-| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
-## Sieve Theory
-|  |
-| ------- |
-| [1952-three-divisors](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/1952-three-divisors) |
-<!---LeetCode Topics End-->
