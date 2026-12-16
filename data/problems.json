@@ -63,6 +63,20 @@
       "Math"
     ]
   },
+  "fibonacci-number": {
+    "difficulty": "Easy",
+    "question_id": 509,
+    "recovered_at": "2026-12-16T10:05:39Z",
+    "slug": "fibonacci-number",
+    "title": "Fibonacci Number",
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Recursion",
+      "Memoization"
+    ],
+    "uploaded_at": "2026-12-16T10:05:26Z"
+  },
   "find-all-groups-of-farmland": {
     "difficulty": "Medium",
     "question_id": 1992,
