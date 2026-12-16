@@ -15,4 +15,5 @@
 | 1342 | [Number of Steps to Reduce a Number to Zero](../1342-number-of-steps-to-reduce-a-number-to-zero/PROBLEM.md) | Easy | [Docs](../1342-number-of-steps-to-reduce-a-number-to-zero/PROBLEM.md) | [C++](<../1342-number-of-steps-to-reduce-a-number-to-zero/1342-number-of-steps-to-reduce-a-number-to-zero.cpp>) |
 | 2235 | [Add Two Integers](../2235-add-two-integers/PROBLEM.md) | Easy | [Docs](../2235-add-two-integers/PROBLEM.md) | [C++](<../2235-add-two-integers/add-two-integers.cpp>) |
 | 2413 | [Smallest Even Multiple](../2413-smallest-even-multiple/PROBLEM.md) | Easy | [Docs](../2413-smallest-even-multiple/PROBLEM.md) | [C++](<../2413-smallest-even-multiple/smallest-even-multiple.cpp>) |
+| 2427 | [Number of Common Factors](../2427-number-of-common-factors/PROBLEM.md) | Easy | [Docs](../2427-number-of-common-factors/PROBLEM.md) | [C++](<../2427-number-of-common-factors/2427-number-of-common-factors.cpp>) |
 | 2469 | [Convert the Temperature](../2469-convert-the-temperature/PROBLEM.md) | Easy | [Docs](../2469-convert-the-temperature/PROBLEM.md) | [C++](<../2469-convert-the-temperature/convert-the-temperature.cpp>) |

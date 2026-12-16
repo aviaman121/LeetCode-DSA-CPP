@@ -206,6 +206,21 @@
       "Sliding Window"
     ]
   },
+  "number-of-common-factors": {
+    "difficulty": "Easy",
+    "question_id": 2427,
+    "recovered_at": "2026-12-16T11:24:18Z",
+    "slug": "number-of-common-factors",
+    "title": "Number of Common Factors",
+    "topics": [
+      "Math",
+      "Enumeration",
+      "Number Theory",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor"
+    ],
+    "uploaded_at": "2026-12-16T11:24:01Z"
+  },
   "number-of-steps-to-reduce-a-number-to-zero": {
     "difficulty": "Easy",
     "question_id": 1342,
