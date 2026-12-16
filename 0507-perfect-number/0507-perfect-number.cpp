@@ -9,7 +9,7 @@ public:
 
             if (num % i == 0) {
 
-                sum = sum + i;
+                sum += i;
             }
         }
 
