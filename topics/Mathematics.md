@@ -6,6 +6,7 @@
 |---:|---|---|---|---|
 | 2 | [Add Two Numbers](../2-add-two-numbers/PROBLEM.md) | Medium | [Docs](../2-add-two-numbers/PROBLEM.md) | [C++](<../2-add-two-numbers/add-two-numbers.cpp>) |
 | 7 | [Reverse Integer](../7-reverse-integer/PROBLEM.md) | Medium | [Docs](../7-reverse-integer/PROBLEM.md) | [C++](<../7-reverse-integer/reverse-integer.cpp>) |
+| 9 | [Palindrome Number](../0009-palindrome-number/PROBLEM.md) | Easy | [Docs](../0009-palindrome-number/PROBLEM.md) | [C++](<../0009-palindrome-number/0009-palindrome-number.cpp>) |
 | 13 | [Roman to Integer](../13-roman-to-integer/PROBLEM.md) | Easy | [Docs](../13-roman-to-integer/PROBLEM.md) | [C++](<../13-roman-to-integer/roman-to-integer.cpp>) |
 | 202 | [Happy Number](../202-happy-number/PROBLEM.md) | Easy | [Docs](../202-happy-number/PROBLEM.md) | [C++](<../202-happy-number/happy-number.cpp>) |
 | 258 | [Add Digits](../0258-add-digits/PROBLEM.md) | Easy | [Docs](../0258-add-digits/PROBLEM.md) | [C++](<../0258-add-digits/0258-add-digits.cpp>) |

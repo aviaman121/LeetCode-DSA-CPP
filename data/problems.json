@@ -202,6 +202,17 @@
       "Bit Manipulation"
     ]
   },
+  "palindrome-number": {
+    "difficulty": "Easy",
+    "question_id": 9,
+    "recovered_at": "2026-12-16T09:07:12Z",
+    "slug": "palindrome-number",
+    "title": "Palindrome Number",
+    "topics": [
+      "Math"
+    ],
+    "uploaded_at": "2026-12-16T09:06:57Z"
+  },
   "remove-duplicates-from-sorted-list": {
     "difficulty": "Easy",
     "question_id": 83,

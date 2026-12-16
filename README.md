@@ -3,8 +3,8 @@
 Accepted C++ solutions synced by LeetSync, indexed by verified LeetCode metadata.
 Original LeetSync folders and solution files remain in place.
 
-![Verified](https://img.shields.io/badge/solved-26-brightgreen?style=flat-square)
-![Easy](https://img.shields.io/badge/Easy-12-brightgreen?style=flat-square)
+![Verified](https://img.shields.io/badge/solved-27-brightgreen?style=flat-square)
+![Easy](https://img.shields.io/badge/Easy-13-brightgreen?style=flat-square)
 ![Medium](https://img.shields.io/badge/Medium-12-orange?style=flat-square)
 ![Hard](https://img.shields.io/badge/Hard-2-red?style=flat-square)
 ![Metadata pending](https://img.shields.io/badge/metadata%20pending-0-lightgrey?style=flat-square)
@@ -13,7 +13,7 @@ Original LeetSync folders and solution files remain in place.
 
 | Verified solved | Easy | Medium | Hard | Metadata pending |
 |---:|---:|---:|---:|---:|
-| **26** | 12 | 12 | 2 | 0 |
+| **27** | 13 | 12 | 2 | 0 |
 
 The verified total is exact.
 
@@ -21,7 +21,7 @@ The verified total is exact.
 
 | Topic | Problems | Topic | Problems |
 |---|---:|---|---:|
-| [Mathematics](topics/Mathematics.md) | 10 | [Arrays](topics/Arrays.md) | 11 |
+| [Mathematics](topics/Mathematics.md) | 11 | [Arrays](topics/Arrays.md) | 11 |
 | [Strings](topics/Strings.md) | 3 | [Hashing](topics/Hashing.md) | 6 |
 | [Two Pointers](topics/Two%20Pointers.md) | 8 | [Sliding Window](topics/Sliding%20Window.md) | 5 |
 | [Binary Search](topics/Binary%20Search.md) | 4 | [Linked Lists](topics/Linked%20Lists.md) | 4 |
@@ -36,6 +36,7 @@ The verified total is exact.
 
 | # | Problem | Difficulty | Topics | Solution |
 |---:|---|---|---|---|
+| 9 | [Palindrome Number](0009-palindrome-number/PROBLEM.md) | Easy | Mathematics | [C++](<0009-palindrome-number/0009-palindrome-number.cpp>) |
 | 1992 | [Find All Groups of Farmland](1992-find-all-groups-of-farmland/PROBLEM.md) | Medium | Arrays | [C++](<1992-find-all-groups-of-farmland/1992-find-all-groups-of-farmland.cpp>) |
 | 258 | [Add Digits](0258-add-digits/PROBLEM.md) | Easy | Mathematics | [C++](<0258-add-digits/0258-add-digits.cpp>) |
 | 1342 | [Number of Steps to Reduce a Number to Zero](1342-number-of-steps-to-reduce-a-number-to-zero/PROBLEM.md) | Easy | Bit Manipulation, Mathematics | [C++](<1342-number-of-steps-to-reduce-a-number-to-zero/1342-number-of-steps-to-reduce-a-number-to-zero.cpp>) |
@@ -45,20 +46,11 @@ The verified total is exact.
 | 424 | [Longest Repeating Character Replacement](424-longest-repeating-character-replacement/PROBLEM.md) | Medium | Hashing, Sliding Window, Strings | [C++](<424-longest-repeating-character-replacement/longest-repeating-character-replacement.cpp>) |
 | 287 | [Find the Duplicate Number](287-find-the-duplicate-number/PROBLEM.md) | Medium | Arrays, Binary Search, Bit Manipulation, Two Pointers | [C++](<287-find-the-duplicate-number/find-the-duplicate-number.cpp>) |
 | 209 | [Minimum Size Subarray Sum](209-minimum-size-subarray-sum/PROBLEM.md) | Medium | Arrays, Binary Search, Sliding Window | [C++](<209-minimum-size-subarray-sum/minimum-size-subarray-sum.cpp>) |
-| 202 | [Happy Number](202-happy-number/PROBLEM.md) | Easy | Hashing, Mathematics, Two Pointers | [C++](<202-happy-number/happy-number.cpp>) |
 
-**Last successful dashboard update (UTC):** 2026-12-15 19:53 UTC
+**Last successful dashboard update (UTC):** 2026-12-16 09:07 UTC
 
 ## Repository notes
 
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-|  |
-| ------- |
-| [0009-palindrome-number](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0009-palindrome-number) |
-<!---LeetCode Topics End-->
