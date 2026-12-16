@@ -47,18 +47,10 @@ The verified total is exact.
 | 287 | [Find the Duplicate Number](287-find-the-duplicate-number/PROBLEM.md) | Medium | Arrays, Binary Search, Bit Manipulation, Two Pointers | [C++](<287-find-the-duplicate-number/find-the-duplicate-number.cpp>) |
 | 209 | [Minimum Size Subarray Sum](209-minimum-size-subarray-sum/PROBLEM.md) | Medium | Arrays, Binary Search, Sliding Window | [C++](<209-minimum-size-subarray-sum/minimum-size-subarray-sum.cpp>) |
 
-**Last successful dashboard update (UTC):** 2026-12-16 09:07 UTC
+**Last successful dashboard update (UTC):** 2026-12-16 09:13 UTC
 
 ## Repository notes
 
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
-
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-|  |
-| ------- |
-| [0009-palindrome-number](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/0009-palindrome-number) |
-<!---LeetCode Topics End-->
