@@ -54,3 +54,15 @@ The verified total is exact.
 - Problem IDs, titles, difficulty, and topic tags are counted only after metadata is verified and cached.
 - Pending entries retry on solution pushes, manual runs, and the daily reconciliation.
 - Workflow commits use the GitHub Actions bot identity and are created only when generated content changes.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Array
+|  |
+| ------- |
+| [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
+## Enumeration
+|  |
+| ------- |
+| [3872-longest-arithmetic-sequence-after-changing-at-most-one-element](https://github.com/aviaman121/LeetCode-DSA-CPP/tree/master/3872-longest-arithmetic-sequence-after-changing-at-most-one-element) |
+<!---LeetCode Topics End-->
