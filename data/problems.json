@@ -140,6 +140,18 @@
       "Floyd's Cycle Finding Algorithm"
     ]
   },
+  "longest-arithmetic-sequence-after-changing-at-most-one-element": {
+    "difficulty": "Medium",
+    "question_id": 3872,
+    "recovered_at": "2026-12-17T13:34:41Z",
+    "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+    "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+    "topics": [
+      "Array",
+      "Enumeration"
+    ],
+    "uploaded_at": "2026-12-17T13:34:26Z"
+  },
   "longest-repeating-character-replacement": {
     "difficulty": "Medium",
     "question_id": 424,
